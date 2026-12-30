@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交战中文翻译组 · 发布页</title>
+<meta name="description" content="交战中文翻译组（FFCTG）发布页 — 《交战》（Firefight）中文汉化与社区信息">
+<style>
+  :root {
+    --gray: #c0c0c0;
+    --gray-dark: #808080;
+    --gray-light: #dfdfdf;
+    --gray-darker: #0a0a0a;
+    --navy: #000080;
+    --navy-2: #1084d0;
+    --teal: #008080;
+    --white: #ffffff;
+    --black: #000000;
+    --red: #aa0000;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--teal);
+    color: var(--black);
+    font-family: "SimSun", "宋体", "MS Sans Serif", Tahoma, "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow: hidden;
+    -webkit-font-smoothing: none;
+  }
+  button, a.btn { font: inherit; color: inherit; }
+
+  /* ===== Desktop ===== */
+  #desktop { position: fixed; inset: 0 0 30px 0; overflow: hidden; }
+  #icons {
+    position: absolute; top: 12px; left: 10px;
+    display: flex; flex-direction: column; flex-wrap: wrap; gap: 6px;
+    max-height: calc(100% - 24px); align-content: flex-start;
+  }
+  .icon {
+    width: 78px; padding: 4px 2px 2px;
+    background: transparent; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    color: var(--white); text-shadow: 1px 1px 0 #000;
+    text-align: center;
+  }
+  .icon svg { width: 34px; height: 34px; display: block; filter: drop-shadow(1px 1px 0 rgba(0,0,0,.45)); }
+  .icon span { font-size: 12px; line-height: 1.25; padding: 1px 3px; }
+  .icon:focus-visible span, .icon:hover span { outline: 1px dotted #fff; }
+  .icon:focus-visible { outline: none; }
+
+  /* ===== Window ===== */
+  .window {
+    position: absolute;
+    background: var(--gray);
+    padding: 3px;
+    max-width: calc(100vw - 4px);
+    display: flex; flex-direction: column;
+    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
+      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light),
+      2px 2px 0 rgba(0,0,0,.35);
+  }
+  .window[hidden] { display: none; }
+  .titlebar {
+    height: 22px; flex: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 0 2px 0 4px;
+    background: linear-gradient(90deg, var(--navy), var(--navy-2));
+    color: var(--white); font-weight: bold; font-size: 13px;
+    cursor: default; user-select: none; touch-action: none;
+  }
+  .window.inactive .titlebar { background: linear-gradient(90deg, #808080, #b5b5b5); }
+  .tb-title { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-title svg { width: 15px; height: 15px; flex: none; }
+  .tb-btns { display: flex; gap: 2px; flex: none; }
+  .tb-btn {
+    width: 18px; height: 16px; padding: 0; border: 0; cursor: pointer;
+    background: var(--gray); color: #000; font-size: 11px; line-height: 1;
+    display: grid; place-items: center;
+    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
+      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light);
+  }
+  .tb-btn:active {
+    box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white);
+    padding: 1px 0 0 1px;
+  }
+
+  .menubar { flex: none; display: flex; gap: 0; padding: 2px 1px; font-size: 12px; }
+  .menu { position: relative; }
+  .menu > button { background: none; border: 0; padding: 2px 8px; cursor: pointer; }
+  .menu > button:hover, .menu.open > button { background: var(--navy); color: var(--white); }
+  .menu-list {
+    display: none; position: absolute; top: 100%; left: 0; z-index: 30;
+    min-width: 180px; padding: 2px; background: var(--gray);
+    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
+      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light),
+      2px 2px 0 rgba(0,0,0,.35);
+  }
+  .menu.open .menu-list { display: block; }
+  .menu-list button {
+    display: block; width: 100%; text-align: left; background: none; border: 0;
+    padding: 4px 14px; cursor: pointer; white-space: nowrap; font-size: 12px;
+  }
+  .menu-list button:hover { background: var(--navy); color: var(--white); }
+  .menu-list hr { border: 0; border-top: 1px solid var(--gray-dark); border-bottom: 1px solid var(--white); margin: 3px 2px; }
+
+  .win-body { padding: 8px; overflow: auto; flex: 1; min-height: 0; }
+
+  /* ===== Home page content ===== */
+  .hero {
+    background: var(--white); padding: 18px 20px 16px;
+    box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white),
+      inset 2px 2px 0 var(--gray-darker), inset -2px -2px 0 var(--gray-light);
+  }
+  .eyebrow { display: inline-block; font-size: 11px; padding: 1px 7px; color: var(--white); background: var(--navy); letter-spacing: 1px; }
+  .hero h1 { margin: 8px 0 2px; font-size: 30px; line-height: 1.2; letter-spacing: 1px; }
+  .hero .sub { margin: 0; color: #404040; font-size: 13px; font-family: Tahoma, "SimSun", sans-serif; }
+  .hero p.lead { margin: 12px 0 0; font-size: 14px; }
+  .hero .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+  .btn {
+    border: 0; cursor: pointer; background: var(--gray); color: #000;
+    padding: 6px 16px; font-size: 13px; position: relative;
+    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
+      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:active { box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white), inset 2px 2px 0 var(--gray-darker); padding: 7px 15px 5px 17px; }
+  .btn.primary { font-weight: bold; }
+  .btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+  .btn.small { padding: 3px 10px; font-size: 12px; }
+
+  .badge-new {
+    display: inline-block; background: var(--red); color: #fff; font-size: 11px;
+    padding: 1px 6px; margin-left: 6px; vertical-align: middle; letter-spacing: 1px;
+  }
+
+  .section-title {
+    display: flex; align-items: center; gap: 8px;
+    margin: 18px 0 6px; font-size: 14px; font-weight: bold;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--gray-dark); box-shadow: 0 1px 0 var(--white); }
+
+  .panel { background: var(--white); padding: 10px 12px; box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white), inset 2px 2px 0 var(--gray-darker), inset -2px -2px 0 var(--gray-light); }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+
+  .feature-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px; }
+  .feature-list li { background: var(--gray); padding: 6px 10px; box-shadow: inset -1px -1px 0 #fff, inset 1px 1px 0 var(--gray-dark); }
+  .feature-list strong { display: block; }
+  .feature-list small { display: block; margin-top: 2px; font-size: 12px; color: #202020; line-height: 1.55; }
+  .note { margin: 8px 0 0; color: #303030; font-size: 12px; }
+
+  .info-table { width: 100%; border-collapse: collapse; margin-top: 4px; background: var(--white); }
+  .info-table th, .info-table td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #d8d8d8; vertical-align: top; font-weight: normal; }
+  .info-table th { width: 96px; color: #404040; white-space: nowrap; }
+  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: 0; }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; }
+  .contact-card { background: var(--gray); padding: 7px 10px; box-shadow: inset -1px -1px 0 #fff, inset 1px 1px 0 var(--gray-dark); }
+  .contact-card strong { display: block; margin-bottom: 2px; }
+  .contact-card .num { font-family: Tahoma, Consolas, monospace; font-size: 15px; font-weight: bold; letter-spacing: .5px; user-select: all; }
+
+  .perm-list { margin: 6px 0 0; padding-left: 20px; }
+  .perm-list li { margin-bottom: 4px; }
+
+  .statusbar { flex: none; display: flex; gap: 4px; padding: 2px 1px 0; font-size: 12px; }
+  .statusbar > div { padding: 1px 6px; box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white); }
+  .statusbar .grow { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Dialog windows */
+  .about-body p { margin: 0 0 8px; }
+  .dialog-body { display: flex; gap: 12px; align-items: flex-start; padding: 4px 2px; }
+  .dialog-body p { margin: 0; white-space: pre-line; }
+  .dialog-actions { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+
+  /* ===== Taskbar ===== */
+  .taskbar {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 30px; z-index: 100;
+    background: var(--gray); display: flex; align-items: center; gap: 4px; padding: 2px 4px;
+    box-shadow: inset 0 1px 0 var(--white), inset 0 2px 0 var(--gray-light);
+  }
+  .start {
+    height: 24px; padding: 0 8px 0 5px; border: 0; cursor: pointer; font-weight: bold;
+    display: flex; align-items: center; gap: 4px; background: var(--gray);
+    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
+      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light);
+  }
+  .start.active, .start:active {
+    box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white);
+    padding: 1px 7px 0 6px;
+  }
+  .start svg { width: 17px; height: 17px; }
+  .start-menu {
+    position: fixed; left: 4px; bottom: 32px; z-index: 110; width: 220px; display: none;
+    background: var(--gray); padding: 3px;
+    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
+      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light),
+      2px 2px 0 rgba(0,0,0,.35);
+  }
+  .start-menu.open { display: flex; }
+  .start-strip { width: 22px; flex: none; background: linear-gradient(180deg, var(--navy), #1084d0); color: #fff; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; font-weight: bold; letter-spacing: 2px; font-size: 12px; padding: 6px 0; }
+  .start-items { flex: 1; display: flex; flex-direction: column; }
+  .start-items button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 6px 8px; cursor: pointer; text-align: left; font-size: 13px; }
+  .start-items button:hover { background: var(--navy); color: #fff; }
+  .start-items button svg { width: 20px; height: 20px; flex: none; }
+  .start-items hr { width: 100%; border: 0; border-top: 1px solid var(--gray-dark); border-bottom: 1px solid var(--white); margin: 3px 0; }
+
+  .tasks { flex: 1; display: flex; gap: 4px; min-width: 0; overflow: hidden; }
+  .task-btn {
+    height: 24px; flex: 0 1 170px; min-width: 0; border: 0; cursor: pointer; background: var(--gray);
+    padding: 0 8px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
+      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light);
+    font-size: 12px;
+  }
+  .task-btn.active { box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white); font-weight: bold; background: #d4d0c8; }
+  .tray { height: 24px; padding: 0 9px; display: flex; align-items: center; gap: 6px; font-size: 12px; box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white); white-space: nowrap; }
+
+  /* ===== Small screens ===== */
+  @media (max-width: 720px) {
+    #icons { position: static; padding: 12px 8px; max-height: none; flex-direction: row; align-items: flex-start; gap: 2px; overflow: visible; }
+    .window { position: fixed !important; left: 2px !important; top: 2px !important; width: calc(100vw - 4px) !important; height: calc(100vh - 34px) !important; }
+    .titlebar { cursor: default; }
+    .hero { padding: 14px 14px 12px; }
+    .hero h1 { font-size: 24px; }
+    .task-btn { flex-basis: 100px; }
+    .info-table th { width: 76px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Desktop ===== -->
+<div id="desktop">
+  <div id="icons" aria-label="桌面图标">
+    <button class="icon" type="button" data-open="home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="3" width="28" height="20" fill="#c0c0c0" stroke="#000" stroke-width="1.5"/><rect x="4.5" y="5.5" width="23" height="15" fill="#000080" stroke="#000"/><rect x="6.5" y="7.5" width="19" height="11" fill="#1084d0"/><rect x="11" y="19" width="10" height="2" fill="#808080"/><rect x="8" y="23" width="16" height="4" fill="#c0c0c0" stroke="#000" stroke-width="1.5"/><rect x="12" y="24.5" width="8" height="1.5" fill="#000"/><rect x="6" y="10" width="5" height="1.5" fill="#fff"/><rect x="6" y="13" width="8" height="1.5" fill="#fff"/></svg>
+      <span>发布主页</span>
+    </button>
+    <button class="icon" type="button" data-action="download">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h10l3 3h15v17H2z" fill="#ffcc33" stroke="#000" stroke-width="1.5"/><path d="M2 12h28v16H2z" fill="#ffe27a" stroke="#000" stroke-width="1.5"/><path d="M16 14v7m0 0l-4-4m4 4l4-4" fill="none" stroke="#000080" stroke-width="2.4" stroke-linecap="square"/><rect x="11" y="23" width="10" height="2.5" fill="#000080"/></svg>
+      <span>下载中文版</span>
+    </button>
+    <button class="icon" type="button" data-scroll="sec-join" data-open="home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="5" fill="#ffd8a8" stroke="#000" stroke-width="1.5"/><path d="M2 27c0-6 4-9 9-9s9 3 9 9z" fill="#3a6ea5" stroke="#000" stroke-width="1.5"/><circle cx="23" cy="12" r="4" fill="#ffe0bd" stroke="#000" stroke-width="1.5"/><path d="M17 27c0-4.5 2.8-7 6-7s6 2.5 6 7z" fill="#5b8cc7" stroke="#000" stroke-width="1.5"/></svg>
+      <span>交流与联系</span>
+    </button>
+    <button class="icon" type="button" data-open="about">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="2" width="20" height="28" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="9" y="6" width="14" height="2" fill="#000080"/><rect x="9" y="10" width="14" height="1.5" fill="#808080"/><rect x="9" y="13" width="14" height="1.5" fill="#808080"/><rect x="9" y="16" width="9" height="1.5" fill="#808080"/><circle cx="16" cy="22.5" r="3.5" fill="#000080"/><rect x="15" y="20.5" width="2" height="4.5" fill="#fff"/><rect x="15" y="18.5" width="2" height="1.6" fill="#fff"/></svg>
+      <span>关于翻译组</span>
+    </button>
+    <button class="icon" type="button" data-link="https://github.com/BiancaoAwa/firefightcn">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#2f6fd0" stroke="#000" stroke-width="1.5"/><path d="M3 16h26M16 3c5 4 5 22 0 26M16 3c-5 4-5 22 0 26M6 8.5c6 2 14 2 20 0M6 23.5c6-2 14-2 20 0" fill="none" stroke="#bfe0ff" stroke-width="1.4"/></svg>
+      <span>GitHub 仓库</span>
+    </button>
+  </div>
+
+  <!-- ===== Window: Home ===== -->
+  <section class="window" id="win-home" role="dialog" aria-label="交战中文翻译组 发布主页" style="left:130px; top:26px; width:780px; height:calc(100vh - 80px);">
+    <header class="titlebar" data-drag>
+      <span class="tb-title">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1.5" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="2.5" y="3" width="11" height="7" fill="#000080"/><rect x="5" y="12" width="6" height="2.5" fill="#808080"/></svg>
+        交战中文翻译组 — 发布主页
+      </span>
+      <span class="tb-btns">
+        <button class="tb-btn" type="button" data-act="min" aria-label="最小化">_</button>
+        <button class="tb-btn" type="button" data-act="close" aria-label="关闭">×</button>
+      </span>
+    </header>
+    <nav class="menubar" aria-label="菜单">
+      <div class="menu">
+        <button type="button">文件</button>
+        <div class="menu-list">
+          <button type="button" data-action="download">下载中文版…</button>
+          <button type="button" data-link="https://github.com/BiancaoAwa/firefightcn">打开 GitHub 仓库</button>
+          <hr>
+          <button type="button" data-act="close">关闭</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button">转到</button>
+        <div class="menu-list">
+          <button type="button" data-scroll="sec-release">当前发布</button>
+          <button type="button" data-scroll="sec-group">翻译组简介</button>
+          <button type="button" data-scroll="sec-teams">下设小组</button>
+          <button type="button" data-scroll="sec-join">交流群</button>
+          <button type="button" data-scroll="sec-partners">合作伙伴</button>
+          <button type="button" data-scroll="sec-license">内容许可</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button">帮助</button>
+        <div class="menu-list">
+          <button type="button" data-open="about">关于翻译组</button>
+        </div>
+      </div>
+    </nav>
+    <div class="win-body" id="home-body">
+      <div class="hero">
+        <span class="eyebrow">交战中文翻译组 · FFCTG · 发布页</span>
+        <h1>交战 5.0 中文版<span class="badge-new">当前发布</span></h1>
+        <p class="sub">Firefight 5.0 — Simplified Chinese Edition</p>
+        <p class="lead">交战中文翻译组（Firefight Chinese Translation Group，FFCTG）是经游戏官方授权、致力于为中国大陆玩家提供高质量翻译与社区服务的组织。</p>
+        <div class="actions">
+          <button class="btn primary" type="button" data-action="download">下载 5.0 中文版（网盘）</button>
+          <button class="btn" type="button" data-scroll="sec-join">加入交流群</button>
+          <button class="btn" type="button" data-link="https://github.com/BiancaoAwa/firefightcn">GitHub 仓库</button>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="sec-release">当前发布</h2>
+      <table class="info-table">
+        <tr><th>版本</th><td>交战 5.0 中文版（基于 Sean O'Connor 的《交战》Firefight 5.0）</td></tr>
+        <tr><th>发布方</th><td>交战中文翻译组（FFCTG）</td></tr>
+        <tr><th>运行平台</th><td>Windows</td></tr>
+        <tr><th>安装包</th><td>压缩包（zip），约 10 MB，解压后运行 <code>Firefight.exe</code></td></tr>
+        <tr><th>下载方式</th><td>外部网盘，点击「下载 5.0 中文版（网盘）」获取</td></tr>
+        <tr><th>汉化内容</th><td>程序界面与提示文本、CHM 帮助文档、游戏数据（武器、坦克、步兵、地名、姓氏、新闻头条等）</td></tr>
+      </table>
+      <p class="note">数据表中的部分条目仍在校对补全，后续版本会继续更新。</p>
+
+      <h2 class="section-title" id="sec-group">翻译组简介</h2>
+      <div class="panel">
+        <p>交战中文翻译组（Firefight Chinese Translation Group，简称 FFCTG）是经游戏官方授权、致力于为中国大陆玩家提供高质量翻译与社区服务的组织，并通过下设各专项小组提供相关服务支持。</p>
+        <p><strong>主要职责：</strong>持续跟进并翻译交战官方 Discord 频道发布的更新日志，负责游戏试玩版相关更新内容的翻译与同步，确保中文玩家第一时间了解游戏最新动态。</p>
+        <p><strong>翻译组官方工作邮箱：</strong><code>ffzhtrans@163.com</code>，欢迎联系合作或反馈。</p>
+      </div>
+
+      <h2 class="section-title" id="sec-teams">下设小组</h2>
+      <ul class="feature-list">
+        <li><strong>翻译部门</strong><small>翻译组主体，跟进官方更新日志与试玩版更新内容的翻译。</small></li>
+        <li><strong>管理组</strong><small>负责整体事务协调与内容审核。</small></li>
+        <li><strong>模组组</strong><small>专注于翻译与推广交战官方 Discord 频道子频道发布的模组相关内容，包括模组介绍、使用指南及更新信息。</small></li>
+        <li><strong>社区组</strong><small>负责社群秩序维护、各类问题的处理与反馈，以及与交战相关的文章、背景故事、公告文案等文字工作，兼顾文学性与准确性。</small></li>
+      </ul>
+
+      <h2 class="section-title" id="sec-join">交流群</h2>
+      <p style="margin:0 0 6px;">为方便玩家交流与获取信息，交战中文翻译组建立了独立的 QQ 交流群，欢迎加入：</p>
+      <div class="contact-grid">
+        <div class="contact-card"><strong>QQ 1 群</strong><span class="num">1027753196</span></div>
+        <div class="contact-card"><strong>QQ 2 群</strong><span class="num">1028162056</span></div>
+        <div class="contact-card"><strong>QQ 3 群</strong><span class="num">1028149756</span></div>
+      </div>
+
+      <h2 class="section-title" id="sec-partners">合作伙伴</h2>
+      <div class="panel">
+        <p>翻译组目前与以下组织或群聊保持友好合作关系（排名不分先后）：</p>
+        <ol class="perm-list" style="margin-top:0;">
+          <li>交战中国官方</li>
+          <li>腾讯频道“Firefight 交战”（频道号：<code>firefightplay</code>）</li>
+          <li>交战创作者联盟（Firefight Creator Alliance，简称创联 / FCA）：为交战 QQ 模组制作社区服务，促进创作者交流互鉴，推动模组生态共同发展。</li>
+        </ol>
+      </div>
+
+      <h2 class="section-title" id="sec-contact">联系与信息公开</h2>
+      <div class="panel">
+        <p><strong>工作邮箱：</strong><code>ffzhtrans@163.com</code>（合作、反馈）</p>
+        <p>可申请公开的信息包括翻译组人员组成、翻译组发布渠道等。如需申请交战中文翻译组信息公开，请联系 <code>ffzhtrans@163.com</code>；我们将在收到申请后把相关信息发送至您的邮箱。</p>
+      </div>
+
+      <h2 class="section-title" id="sec-license">内容许可</h2>
+      <div class="panel">
+        <p>除另有说明外，交战中文翻译组（FFCTG）原创并有权单方许可的翻译内容、社区整理内容、文学内容、公告文案及宣传文案，均采用 <strong>CC BY-SA 4.0</strong>（署名—相同方式共享 4.0 协议国际版）许可。转载、修改或商业使用时，请署名“交战中文翻译组（FFCTG）”、附原文及许可链接、注明修改，并以相同方式共享。</p>
+        <p>该许可自 2026 年 11 月 7 日起统一适用于翻译组此前已发布和此后发布的、翻译组有权单方许可的原创内容；第三方内容、游戏官方素材、模组原始文件及用户保留权利的内容，按原始许可或相关协议处理。</p>
+        <p class="note">许可协议全文：<code>creativecommons.org/licenses/by-sa/4.0/</code></p>
+      </div>
+
+      <p class="note" style="margin-top:14px;">《交战》（Firefight）原版由 Sean O'Connor 制作，原版版权归原作者所有。感谢各位玩家的支持与关注，我们将持续为交战社区贡献优质内容。</p>
+    </div>
+    <footer class="statusbar">
+      <div class="grow">准备好了</div>
+      <div>交战中文翻译组 · FFCTG</div>
+      <div>中文版 5.0</div>
+    </footer>
+  </section>
+
+  <!-- ===== Window: About ===== -->
+  <section class="window" id="win-about" role="dialog" aria-label="关于翻译组" hidden style="left:300px; top:120px; width:460px;">
+    <header class="titlebar" data-drag>
+      <span class="tb-title">关于交战中文翻译组</span>
+      <span class="tb-btns">
+        <button class="tb-btn" type="button" data-act="close" aria-label="关闭">×</button>
+      </span>
+    </header>
+    <div class="win-body about-body">
+      <p><strong>交战中文翻译组</strong>（Firefight Chinese Translation Group，FFCTG）是经游戏官方授权、致力于为中国大陆玩家提供高质量翻译与社区服务的组织。</p>
+      <p>下设翻译部门及管理组、模组组、社区组三个专项小组；持续跟进并翻译交战官方 Discord 频道发布的更新日志与试玩版更新内容。</p>
+      <p>工作邮箱：<code>ffzhtrans@163.com</code></p>
+      <p>交流群：QQ 1 群 <code>1027753196</code> · 2 群 <code>1028162056</code> · 3 群 <code>1028149756</code></p>
+      <p>本页地址：<code>biancaoaawa.github.io/firefightcn</code></p>
+      <p>项目仓库：<code>github.com/BiancaoAwa/firefightcn</code></p>
+      <div class="dialog-actions"><button class="btn" type="button" data-act="close">确定</button></div>
+    </div>
+  </section>
+
+  <!-- ===== Window: Message box ===== -->
+  <section class="window" id="win-dialog" role="alertdialog" aria-label="提示" hidden style="width:340px; left:50%; top:40%;">
+    <header class="titlebar" data-drag>
+      <span class="tb-title" id="dialog-title">提示</span>
+      <span class="tb-btns"><button class="tb-btn" type="button" data-act="close" aria-label="关闭">×</button></span>
+    </header>
+    <div class="win-body">
+      <div class="dialog-body">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#0000a0" stroke="#000"/><rect x="14.5" y="8" width="3" height="11" fill="#fff"/><rect x="14.5" y="21" width="3" height="3" fill="#fff"/></svg>
+        <p id="dialog-text"></p>
+      </div>
+      <div class="dialog-actions"><button class="btn primary" type="button" data-act="close">确定</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Start menu ===== -->
+<div class="start-menu" id="start-menu" role="menu" aria-label="开始菜单">
+  <div class="start-strip">交战中文</div>
+  <div class="start-items">
+    <button type="button" data-open="home"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="2.5" y="3.5" width="11" height="7" fill="#000080"/><rect x="5" y="12.5" width="6" height="2" fill="#808080"/></svg>发布主页</button>
+    <button type="button" data-action="download"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h5l1.5 1.5H15V14H1z" fill="#ffcc33" stroke="#000"/></svg>下载中文版</button>
+    <button type="button" data-open="home" data-scroll="sec-join"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="5" r="2.6" fill="#ffd8a8" stroke="#000"/><path d="M1 14c0-3 2-4.6 4.5-4.6S10 11 10 14z" fill="#3a6ea5" stroke="#000"/><circle cx="11.5" cy="6.2" r="2" fill="#ffe0bd" stroke="#000"/><path d="M8.5 14c0-2.4 1.4-3.6 3-3.6s3 1.2 3 3.6z" fill="#5b8cc7" stroke="#000"/></svg>交流与联系</button>
+    <button type="button" data-open="about"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><rect x="5" y="4" width="6" height="1.3" fill="#808080"/><rect x="5" y="7" width="6" height="1.3" fill="#808080"/></svg>关于翻译组</button>
+    <hr>
+    <button type="button" data-link="https://github.com/BiancaoAwa/firefightcn"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2f6fd0" stroke="#000"/><path d="M1 8h14M8 1c3 2 3 12 0 14M8 1c-3 2-3 12 0 14" fill="none" stroke="#bfe0ff"/></svg>GitHub 仓库</button>
+  </div>
+</div>
+
+<!-- ===== Taskbar ===== -->
+<div class="taskbar">
+  <button class="start" id="start-btn" type="button" aria-haspopup="true" aria-expanded="false">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="6" height="5" fill="#f25022"/><rect x="9" y="2" width="6" height="5" fill="#7fba00"/><rect x="1" y="9" width="6" height="5" fill="#00a4ef"/><rect x="9" y="9" width="6" height="5" fill="#ffb900"/></svg>
+    开始
+  </button>
+  <div class="tasks" id="tasks"></div>
+  <div class="tray"><span id="clock">--:--</span></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // External download link (netdisk). Empty until the link is published.
+  var DOWNLOAD_URL = '';
+
+  var desktop = document.getElementById('desktop');
+  var tasksEl = document.getElementById('tasks');
+  var startBtn = document.getElementById('start-btn');
+  var startMenu = document.getElementById('start-menu');
+  var dialogWin = document.getElementById('win-dialog');
+  var dialogTitle = document.getElementById('dialog-title');
+  var dialogText = document.getElementById('dialog-text');
+  var zTop = 10;
+
+  var windows = {};
+  var TITLES = { home: '发布主页', about: '关于翻译组', dialog: '提示' };
+
+  document.querySelectorAll('.window').forEach(function (el) {
+    var id = el.id.replace('win-', '');
+    windows[id] = { id: id, el: el, task: null, minimized: false };
+    el.addEventListener('pointerdown', function () { focusWin(id); }, true);
+  });
+
+  function focusWin(id) {
+    var w = windows[id];
+    if (!w || w.el.hidden) return;
+    zTop += 1;
+    w.el.style.zIndex = zTop;
+    Object.keys(windows).forEach(function (k) {
+      windows[k].el.classList.toggle('inactive', k !== id);
+      if (windows[k].task) windows[k].task.classList.toggle('active', k === id && !windows[k].minimized && !windows[k].el.hidden);
+    });
+  }
+
+  function openWin(id) {
+    var w = windows[id];
+    if (!w) return;
+    w.el.hidden = false;
+    w.minimized = false;
+    if (!w.task) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'task-btn';
+      b.textContent = TITLES[id] || id;
+      b.addEventListener('click', function () {
+        if (w.el.hidden || w.minimized) { openWin(id); }
+        else if (w.el.classList.contains('inactive')) { focusWin(id); }
+        else { minimizeWin(id); }
+      });
+      tasksEl.appendChild(b);
+      w.task = b;
+    }
+    focusWin(id);
+  }
+
+  function minimizeWin(id) {
+    var w = windows[id];
+    if (!w) return;
+    w.minimized = true;
+    w.el.hidden = true;
+    if (w.task) w.task.classList.remove('active');
+  }
+
+  function closeWin(id) {
+    var w = windows[id];
+    if (!w) return;
+    w.el.hidden = true;
+    w.minimized = false;
+    if (w.task) { w.task.remove(); w.task = null; }
+  }
+
+  function showDialog(title, text) {
+    dialogTitle.textContent = title;
+    dialogText.textContent = text;
+    dialogWin.style.left = Math.max(8, Math.round((desktop.clientWidth - 340) / 2)) + 'px';
+    dialogWin.style.top = '34%';
+    openWin('dialog');
+    var ok = dialogWin.querySelector('.dialog-actions .btn');
+    if (ok) ok.focus();
+  }
+
+  function download() {
+    if (DOWNLOAD_URL) {
+      window.open(DOWNLOAD_URL, '_blank', 'noopener');
+    } else {
+      showDialog('下载 5.0 中文版', '下载地址尚未公布。\n请留意本页后续更新。');
+    }
+  }
+
+  function openLink(url) {
+    window.open(url, '_blank', 'noopener');
+  }
+
+  function scrollToSec(secId) {
+    var target = document.getElementById(secId);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Delegate buttons: icons, menus, start menu, window controls.
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.open || t.dataset.action === 'download' || t.dataset.link || t.dataset.scroll) {
+      var sec = t.dataset.scroll;
+      var opened = t.dataset.open;
+      if (opened && opened !== 'dialog') openWin(opened);
+      if (!opened && sec) { openWin('home'); }
+      if (t.dataset.action === 'download') download();
+      if (t.dataset.link) openLink(t.dataset.link);
+      if (sec) { setTimeout(function () { scrollToSec(sec); }, 0); }
+      closeMenus();
+      return;
+    }
+    if (t.dataset.act) {
+      var win = t.closest('.window');
+      if (!win) return;
+      var id = win.id.replace('win-', '');
+      if (t.dataset.act === 'close') closeWin(id);
+      else if (t.dataset.act === 'min') minimizeWin(id);
+      closeMenus();
+    }
+  });
+
+  // Menu bar dropdowns
+  document.querySelectorAll('.menu > button').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var menu = btn.parentElement;
+      var wasOpen = menu.classList.contains('open');
+      closeMenus();
+      if (!wasOpen) menu.classList.add('open');
+    });
+  });
+  function closeMenus() {
+    document.querySelectorAll('.menu.open').forEach(function (m) { m.classList.remove('open'); });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.menu')) closeMenus();
+    if (!e.target.closest('#start-menu') && !e.target.closest('#start-btn')) {
+      startMenu.classList.remove('open');
+      startBtn.classList.remove('active');
+      startBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Start menu toggle
+  startBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = startMenu.classList.toggle('open');
+    startBtn.classList.toggle('active', open);
+    startBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  // Window dragging
+  document.querySelectorAll('.window [data-drag]').forEach(function (bar) {
+    var win = bar.closest('.window');
+    var startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false;
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.tb-btn')) return;
+      if (window.matchMedia('(max-width: 720px)').matches) return;
+      dragging = true;
+      startX = e.clientX; startY = e.clientY;
+      origLeft = win.offsetLeft; origTop = win.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    bar.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var nx = origLeft + (e.clientX - startX);
+      var ny = origTop + (e.clientY - startY);
+      var maxX = desktop.clientWidth - 120;
+      var maxY = desktop.clientHeight - 24;
+      nx = Math.max(-win.offsetWidth + 120, Math.min(nx, Math.max(0, maxX)));
+      ny = Math.max(0, Math.min(ny, Math.max(0, maxY)));
+      win.style.left = nx + 'px';
+      win.style.top = ny + 'px';
+    });
+    function stop(e) {
+      if (!dragging) return;
+      dragging = false;
+      try { bar.releasePointerCapture(e.pointerId); } catch (err) { /* pointer already released */ }
+    }
+    bar.addEventListener('pointerup', stop);
+    bar.addEventListener('pointercancel', stop);
+  });
+
+  // Clock in the tray
+  function tick() {
+    var d = new Date();
+    var hh = String(d.getHours()).padStart(2, '0');
+    var mm = String(d.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = hh + ':' + mm;
+  }
+  tick();
+  setInterval(tick, 15000);
+
+  // Initial state: home window open.
+  openWin('home');
+})();
+</script>
+</body>
+</html>
