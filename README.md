@@ -16,7 +16,7 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 主页：《交战》（Firefight）游戏介绍（简介、特色、内容规模、版本信息）+ 中文版发布、安装教程、更新日志、翻译进度与翻译组信息，二战军用技术手册风，与 Wiki 互相链接 |
-| `wiki/` | 交战 Wiki 静态站点：1865 页、892 张游戏图片、站内即时搜索（`search.js` + `search-index.js`，快捷键 `/`）、车辆/火炮/步兵/飞机/地图列表页缩略图（由 `WikiBuilder/EnhanceLists.py` 后处理生成），与主页共用同一套纸面/墨线/橙标手册风样式；页面由 C 工具 WikiBuilder 从《交战》游戏数据批量生成 |
+| `wiki/` | 交战 Wiki 静态站点：1871 页、892 张游戏图片、站内即时搜索（`search.js` + `search-index.js`，快捷键 `/`）、车辆/火炮/步兵/飞机/地图列表页缩略图（由 `WikiBuilder/EnhanceLists.py` 后处理生成），与主页共用同一套纸面/墨线/橙标手册风样式；页面由 C 工具 WikiBuilder 从《交战》游戏数据批量生成 |
 | `docs/Flow.md` | 仓库结构、发布方式与待完成项 |
 | `CHANGELOG.md` | 更新日志 |
 

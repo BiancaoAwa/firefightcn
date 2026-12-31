@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- feat(search): highlight matched terms, load results in pages of 20, and index the 7 missing list pages
 - feat(versions): add interactive version diff between any two releases and refresh wiki page count to 1871
 - feat(factions): add faction overview page covering 12 nations, unit counts and representative equipment
 - feat(scenarios): add searchable 324-scenario index with map/nation/year filters and global wiki navigation
