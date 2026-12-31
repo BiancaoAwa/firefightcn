@@ -21,7 +21,7 @@ flowchart LR
 | `README.md` | 站点说明、修改方法与许可 |
 | `CHANGELOG.md` | 更新日志 |
 | `.nojekyll` | 跳过 Jekyll 处理 |
-| `wiki/` | 交战 Wiki 静态站点（二战军用技术手册风，与主页统一）：1865 个 HTML 页、`style.css`、`images/`，以及站内即时搜索 `search.js` + `search-index.js`，由本地 C 工具 WikiBuilder 生成后整体拷入 |
+| `wiki/` | 交战 Wiki 静态站点（二战军用技术手册风，与主页统一）：1871 个 HTML 页、`style.css`、`images/`，以及站内即时搜索 `search.js` + `search-index.js`，由本地 C 工具 WikiBuilder 生成后整体拷入 |
 | `docs/Flow.md` | 本文件：结构、发布方式、待完成项 |
 | `.github/workflows/pages.yml` | 把仓库根目录上传为 Pages 制品并部署 |
 
@@ -36,3 +36,4 @@ flowchart LR
   T1["待完成：配置外部网盘下载链接（影响：主页下载按钮只显示“下载地址尚未公布”提示）"]
   Done["已完成：主页新增安装教程（§08）、更新日志（§09）、翻译进度（§10），翻译组顺延为 §11"]
 ```
+- 历史版本页（`wiki/Versions.html` + `wiki/versions.js`）内置交互式版本对比：任选起止版本，统计跨越版本数、时间跨度与变化条目，并区分功能更新与纯修复版本。

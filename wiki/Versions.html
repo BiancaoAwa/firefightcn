@@ -38,7 +38,7 @@
 <a href="https://github.com/BiancaoAwa/firefightcn/wiki" target="_blank" rel="noopener">GitHub Wiki</a><br>
 <a href="mailto:ffzhtrans@163.com">写信给站长</a></div>
 </div>
-<div class="mini">收录页面：1868 页</div>
+<div class="mini">收录页面：1871 页</div>
 </aside>
 <main class="main">
 <h1>历史版本</h1>
@@ -49,6 +49,22 @@
 <div><b>11.7.0</b><span>Earliest 最早收录</span></div>
 <div><b>2025–2026</b><span>Timespan 时间跨度</span></div>
 </div>
+<section class="vd-box" aria-label="版本对比">
+<div class="vd-title">版本对比 <em>Version Diff</em></div>
+<div class="vd-controls">
+<label>起始版本 Base<select id="vdFrom" aria-label="起始版本"></select></label>
+<span class="vd-arrow">→</span>
+<label>目标版本 Target<select id="vdTo" aria-label="目标版本"></select></label>
+<div class="vd-presets">
+<button type="button" data-from="11.7.0" data-to="13.4.1">全部收录</button>
+<button type="button" data-from="12.0.0" data-to="13.4.1">12.0 以后</button>
+<button type="button" data-from="13.0.0" data-to="13.4.1">13.0 以后</button>
+<button type="button" data-from="13.3.0" data-to="13.4.1">13.3 以后</button>
+</div>
+</div>
+<div class="vd-stats" id="vdStats"></div>
+<div class="vd-result" id="vdResult" aria-live="polite"></div>
+</section>
 <h2>版本索引</h2>
 <table class="wiki-table versions-table">
 <thead><tr><th>版本</th><th>日期</th><th>更新内容</th></tr></thead>
@@ -92,6 +108,7 @@
 <p><a href="../index.html">翻译组主页</a> · <a href="https://github.com/BiancaoAwa/firefightcn" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/BiancaoAwa/firefightcn/wiki" target="_blank" rel="noopener">GitHub Wiki</a> · <a href="mailto:ffzhtrans@163.com">联系站长</a> · <a href="Home.html">回到首页</a></p>
 </div>
 </div>
+<script src="versions.js" defer></script>
 <script src="viewer.js" defer></script>
 </body>
 </html>
