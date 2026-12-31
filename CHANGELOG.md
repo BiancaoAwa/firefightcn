@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- feat(factions): add faction overview page covering 12 nations, unit counts and representative equipment
 - feat(scenarios): add searchable 324-scenario index with map/nation/year filters and global wiki navigation
 - fix(wiki): make wide index tables horizontally scrollable on mobile (390/480 px)
 - feat(maps): add Chinese summaries and terrain notes for all 36 maps and sync the map index
