@@ -292,3 +292,11 @@ table.wiki-table.idx-table td:first-child{color:var(--body);}
 @media(max-width:900px){.armor-lab{grid-template-columns:minmax(0,1fr);}.armor-stage{height:340px;}.armor-list{max-height:170px;}.armor-side{min-width:0;}}
 @media(max-width:560px){.armor-stage{height:290px;}.armor-tools button{padding:3px 6px;font-size:10px;}.armor-stats b{font-size:11px;}}
 @media(max-width:720px){table.wiki-table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}table.wiki-table th,table.wiki-table td{padding-right:14px;}}
+.sc-filter{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:14px 0 6px;padding:10px 12px;border:1px solid var(--line);background:#eee9d8;}
+.sc-filter label{font:500 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:4px;}
+.sc-filter input,.sc-filter select{font:13px/1.4 var(--sans);border:1px solid var(--line);background:#f4f1e4;color:var(--ink);padding:5px 8px;min-width:110px;}
+.sc-filter input{min-width:200px;}
+.sc-count{margin-left:auto;font:11px/1.5 var(--mono);color:var(--muted);white-space:nowrap;padding-bottom:6px;}
+.sc-table td:first-child{white-space:nowrap;}
+.sc-table td:nth-child(3){white-space:nowrap;}
+@media(max-width:640px){.sc-filter label{flex:1 1 44%;}.sc-filter input{width:100%;min-width:0;}.sc-filter input,.sc-filter select{width:100%;}.sc-count{margin-left:0;width:100%;padding-bottom:0;}}

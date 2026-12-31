@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- feat(scenarios): add searchable 324-scenario index with map/nation/year filters and global wiki navigation
 - fix(wiki): make wide index tables horizontally scrollable on mobile (390/480 px)
 - feat(maps): add Chinese summaries and terrain notes for all 36 maps and sync the map index
 - feat(home): add 安装教程 / 更新日志 / 翻译进度 sections (§08–§10) with field-manual styling; renumber 翻译组 to §11 and add nav anchors
