@@ -3,642 +3,635 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>交战中文翻译组 · 发布页</title>
-<meta name="description" content="交战中文翻译组（FFCTG）发布页 — 《交战》（Firefight）中文汉化与社区信息">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="wiki/images/FirefightIcon.png">
+<title>Firefight交战 中文网站 — 二战实时战术模拟游戏 · 交战中文翻译组</title>
+<meta name="description" content="《交战》（Firefight）游戏介绍：Sean O'Connor 开发的二战实时战术模拟游戏，含游戏特色、单位图鉴、战场地图、中文版发布与交战中文翻译组（FFCTG）信息">
 <style>
-  :root {
-    --gray: #c0c0c0;
-    --gray-dark: #808080;
-    --gray-light: #dfdfdf;
-    --gray-darker: #0a0a0a;
-    --navy: #000080;
-    --navy-2: #1084d0;
-    --teal: #008080;
-    --white: #ffffff;
-    --black: #000000;
-    --red: #aa0000;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--teal);
-    color: var(--black);
-    font-family: "SimSun", "宋体", "MS Sans Serif", Tahoma, "Microsoft YaHei", sans-serif;
-    font-size: 13px;
-    line-height: 1.65;
-    overflow: hidden;
-    -webkit-font-smoothing: none;
-  }
-  button, a.btn { font: inherit; color: inherit; }
+@font-face{font-family:"Oswald";font-style:normal;font-weight:200 700;font-display:swap;src:url("wiki/fonts/Oswald.woff2") format("woff2");}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url("wiki/fonts/CourierPrimeRegular.woff2") format("woff2");}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url("wiki/fonts/CourierPrimeBold.woff2") format("woff2");}
+:root{
+  --ink:#1c1f16;
+  --body:#31342a;
+  --muted:#5d6052;
+  --faint:#888b7b;
+  --line:#c6c0ab;
+  --line-soft:#d8d3c0;
+  --bg:#e8e4d5;
+  --card:#f1eee1;
+  --accent:#858177;
+  --accent-deep:#625f57;
+  --accent-hi:#b3afa4;
+  --olive:#414b39;
+  --dark:#14170f;
+  --dark-2:#1a1e15;
+  --cond:"Oswald","Bahnschrift","DIN Alternate","Arial Narrow","Microsoft YaHei","PingFang SC",sans-serif;
+  --sans:"Segoe UI","Helvetica Neue","Microsoft YaHei","PingFang SC",sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,Georgia,serif;
+  --mono:"Courier Prime","Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box;}
+html{background:var(--bg);scroll-behavior:smooth;}
+body{margin:0;background-color:var(--bg);
+  background-image:radial-gradient(rgba(27,30,22,.055) .6px,transparent .7px);
+  background-size:5px 5px;
+  color:var(--body);font:15px/1.85 var(--sans);-webkit-font-smoothing:antialiased;}
+a{color:var(--accent-deep);text-decoration:none;}
+a:hover{text-decoration:underline;}
+img{display:block;}
 
-  /* ===== Desktop ===== */
-  #desktop { position: fixed; inset: 0 0 30px 0; overflow: hidden; }
-  #icons {
-    position: absolute; top: 12px; left: 10px;
-    display: flex; flex-direction: column; flex-wrap: wrap; gap: 6px;
-    max-height: calc(100% - 24px); align-content: flex-start;
-  }
-  .icon {
-    width: 78px; padding: 4px 2px 2px;
-    background: transparent; border: 0; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    color: var(--white); text-shadow: 1px 1px 0 #000;
-    text-align: center;
-  }
-  .icon svg { width: 34px; height: 34px; display: block; filter: drop-shadow(1px 1px 0 rgba(0,0,0,.45)); }
-  .icon span { font-size: 12px; line-height: 1.25; padding: 1px 3px; }
-  .icon:focus-visible span, .icon:hover span { outline: 1px dotted #fff; }
-  .icon:focus-visible { outline: none; }
+/* ---------- top nav ---------- */
+.nav{position:sticky;top:0;z-index:30;background:var(--dark);border-bottom:2px solid var(--accent);}
+.nav-inner{max-width:1140px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;white-space:nowrap;}
+.brand:hover{text-decoration:none;}
+.brand .mark{display:block;width:30px;height:30px;border:1px solid var(--accent-hi);background:#e9e3ce url("wiki/images/FirefightIcon.png") center/27px 27px no-repeat;image-rendering:pixelated;}
+.brand b{font:700 18px/1 var(--cond);letter-spacing:.14em;color:#f1efe3;}
+.brand span{font:500 10.5px/1 var(--mono);letter-spacing:.18em;color:#8b9280;}
+.nav-links{display:flex;align-items:center;gap:0;font:500 12px/1 var(--sans);letter-spacing:.02em;}
+.nav-links a{color:#b6bcaa;padding:8px 8px;transition:color .15s;white-space:nowrap;}
+@media (max-width:1180px){.brand span{display:none;}.nav-inner{gap:14px;}}
+.nav-links a:hover{color:#fff;text-decoration:none;}
+.nav-links a.wiki{color:#c7c3b8;border:1px solid #4a5140;margin-left:10px;padding:7px 13px;font-family:var(--cond);font-weight:600;letter-spacing:.08em;}
+.nav-links a.wiki:hover{background:var(--accent);color:#141208;border-color:var(--accent);}
 
-  /* ===== Window ===== */
-  .window {
-    position: absolute;
-    background: var(--gray);
-    padding: 3px;
-    max-width: calc(100vw - 4px);
-    display: flex; flex-direction: column;
-    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
-      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light),
-      2px 2px 0 rgba(0,0,0,.35);
-  }
-  .window[hidden] { display: none; }
-  .titlebar {
-    height: 22px; flex: none;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 0 2px 0 4px;
-    background: linear-gradient(90deg, var(--navy), var(--navy-2));
-    color: var(--white); font-weight: bold; font-size: 13px;
-    cursor: default; user-select: none; touch-action: none;
-  }
-  .window.inactive .titlebar { background: linear-gradient(90deg, #808080, #b5b5b5); }
-  .tb-title { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tb-title svg { width: 15px; height: 15px; flex: none; }
-  .tb-btns { display: flex; gap: 2px; flex: none; }
-  .tb-btn {
-    width: 18px; height: 16px; padding: 0; border: 0; cursor: pointer;
-    background: var(--gray); color: #000; font-size: 11px; line-height: 1;
-    display: grid; place-items: center;
-    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
-      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light);
-  }
-  .tb-btn:active {
-    box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white);
-    padding: 1px 0 0 1px;
-  }
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden;isolation:isolate;}
+.hero::before{content:"";position:absolute;inset:0;background:url("wiki/images/HeroPhoto.jpg") 42% 30%/cover no-repeat;opacity:.7;filter:grayscale(1) contrast(1.08) brightness(.8);z-index:-2;}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 64px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 64px),
+  linear-gradient(90deg,rgba(20,23,15,.4) 0%,rgba(20,23,15,.52) 38%,rgba(20,23,15,.85) 62%,rgba(20,23,15,.96) 100%),
+  linear-gradient(180deg,rgba(20,23,15,.4) 0%,rgba(20,23,15,.06) 38%,rgba(20,23,15,.9) 100%);}
+.hero-inner{max-width:1140px;margin:0 auto;padding:84px 32px 68px;}
+.hero-copy{max-width:560px;margin-left:auto;text-align:right;}
+.mil-tag{display:inline-block;border:1px solid rgba(179,175,164,.55);background:rgba(20,23,15,.55);color:#bfbbb0;font:500 10.5px/1 var(--mono);letter-spacing:.16em;padding:7px 11px;text-transform:uppercase;}
+.hero h1{margin:24px 0 0;display:flex;flex-direction:column;gap:10px;line-height:.95;}
+.hero h1 .cn{font-family:var(--cond);font-size:clamp(58px,8vw,100px);font-weight:700;letter-spacing:.1em;color:#f3f0e4;}
+.hero h1 .en{font-family:var(--cond);font-size:clamp(20px,2.5vw,30px);font-weight:600;letter-spacing:.44em;color:#b3afa4;text-transform:uppercase;}
+.hero-lead{max-width:540px;margin:24px 0 0 auto;color:#c6cab9;font:15.5px/1.9 var(--serif);}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:32px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;font:600 13px/1 var(--cond);letter-spacing:.12em;cursor:pointer;text-decoration:none;border:1px solid transparent;border-radius:0;text-transform:uppercase;}
+.btn:hover{text-decoration:none;}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#141208;}
+.btn-primary:hover{background:#858177;border-color:#858177;}
+.btn-ghost{background:transparent;border-color:rgba(240,236,220,.32);color:#ece9dc;}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(240,236,220,.55);}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 0;margin-top:40px;font:500 11px/1.6 var(--mono);letter-spacing:.06em;color:#8e9484;text-transform:uppercase;}
+.hero-meta span{padding:0 16px;border-left:1px solid #333a2c;}
+.hero-meta span:first-child{padding-left:0;border-left:0;}
+.hero-meta span:last-child{padding-right:0;}
+.hero-meta b{color:#dfe2d3;font-weight:500;}
 
-  .menubar { flex: none; display: flex; gap: 0; padding: 2px 1px; font-size: 12px; }
-  .menu { position: relative; }
-  .menu > button { background: none; border: 0; padding: 2px 8px; cursor: pointer; }
-  .menu > button:hover, .menu.open > button { background: var(--navy); color: var(--white); }
-  .menu-list {
-    display: none; position: absolute; top: 100%; left: 0; z-index: 30;
-    min-width: 180px; padding: 2px; background: var(--gray);
-    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
-      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light),
-      2px 2px 0 rgba(0,0,0,.35);
-  }
-  .menu.open .menu-list { display: block; }
-  .menu-list button {
-    display: block; width: 100%; text-align: left; background: none; border: 0;
-    padding: 4px 14px; cursor: pointer; white-space: nowrap; font-size: 12px;
-  }
-  .menu-list button:hover { background: var(--navy); color: var(--white); }
-  .menu-list hr { border: 0; border-top: 1px solid var(--gray-dark); border-bottom: 1px solid var(--white); margin: 3px 2px; }
+/* ---------- figures bar ---------- */
+.figures{background:#181c13;border-bottom:1px solid #0b0d08;}
+.figures-inner{max-width:1140px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(5,1fr);}
+.fig{display:block;padding:18px 20px 20px;border-left:1px solid #2c3325;color:inherit;text-decoration:none;transition:background .15s;}
+.fig:first-child{border-left:0;padding-left:0;}
+.fig:hover{background:#1e2318;text-decoration:none;}
+.fig em{display:block;font:500 10px/1 var(--mono);letter-spacing:.16em;color:#7f8676;font-style:normal;margin-bottom:9px;text-transform:uppercase;}
+.fig b{display:block;font:600 27px/1 var(--cond);letter-spacing:.03em;color:#efecdf;}
+.fig:hover b{color:#b3afa4;}
+.fig span{display:block;margin-top:5px;font-size:11.5px;color:#8a9080;}
 
-  .win-body { padding: 8px; overflow: auto; flex: 1; min-height: 0; }
+/* ---------- page ---------- */
+.page{max-width:1140px;margin:0 auto;padding:0 32px 88px;}
+.block{padding-top:78px;}
+.block-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;padding:9px 0 10px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:36px;}
+.block-head .bno{font:600 12px/1.4 var(--mono);letter-spacing:.1em;color:var(--accent-deep);}
+.block-head h2{margin:0;font:700 24px/1.15 var(--cond);letter-spacing:.1em;color:var(--ink);}
+.block-head .ben{margin-left:auto;font:500 10.5px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--faint);}
+.block-head .more{font:600 12px/1.4 var(--sans);letter-spacing:.04em;color:var(--accent-deep);white-space:nowrap;}
+.block-head .ben + .more{margin-left:22px;}
+.block-head .more a{color:inherit;border-bottom:1px dotted var(--accent-deep);}
+.block-head .more a:hover{text-decoration:none;border-bottom-style:solid;}
 
-  /* ===== Home page content ===== */
-  .hero {
-    background: var(--white); padding: 18px 20px 16px;
-    box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white),
-      inset 2px 2px 0 var(--gray-darker), inset -2px -2px 0 var(--gray-light);
-  }
-  .eyebrow { display: inline-block; font-size: 11px; padding: 1px 7px; color: var(--white); background: var(--navy); letter-spacing: 1px; }
-  .hero h1 { margin: 8px 0 2px; font-size: 30px; line-height: 1.2; letter-spacing: 1px; }
-  .hero .sub { margin: 0; color: #404040; font-size: 13px; font-family: Tahoma, "SimSun", sans-serif; }
-  .hero p.lead { margin: 12px 0 0; font-size: 14px; }
-  .hero .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+/* intro */
+.intro{display:grid;grid-template-columns:1.3fr .92fr;gap:48px;align-items:start;}
+.intro p{margin:0 0 16px;font:15.5px/1.95 var(--serif);color:var(--body);}
+.intro p.lede{font-size:17.5px;line-height:1.9;color:var(--ink);margin-bottom:20px;}
+.intro p:last-child{margin-bottom:0;}
+.shot{margin:0;position:relative;}
+.shot .frame{border:1px solid var(--ink);padding:6px;background:#f4f1e4;box-shadow:4px 4px 0 rgba(27,30,22,.14);}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+.shot figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font:10.5px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted);}
+.shot figcaption i{font-style:normal;color:var(--accent-deep);}
 
-  .btn {
-    border: 0; cursor: pointer; background: var(--gray); color: #000;
-    padding: 6px 16px; font-size: 13px; position: relative;
-    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
-      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light);
-    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    white-space: nowrap;
-  }
-  .btn:active { box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white), inset 2px 2px 0 var(--gray-darker); padding: 7px 15px 5px 17px; }
-  .btn.primary { font-weight: bold; }
-  .btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
-  .btn.small { padding: 3px 10px; font-size: 12px; }
+/* features editorial rows */
+.frows{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;}
+.frow{display:grid;grid-template-columns:52px 1fr;padding:20px 0 22px;border-top:1px solid var(--line);}
+.frow .n{font:600 13px/1.9 var(--mono);color:var(--accent-deep);letter-spacing:.04em;}
+.frow em{display:block;font:500 10px/1 var(--mono);letter-spacing:.16em;color:var(--faint);font-style:normal;margin-bottom:6px;text-transform:uppercase;}
+.frow h3{margin:0;font:700 16px/1.5 var(--cond);color:var(--ink);letter-spacing:.06em;}
+.frow p{margin:4px 0 0;font:13.8px/1.85 var(--serif);color:#4e5145;}
 
-  .badge-new {
-    display: inline-block; background: var(--red); color: #fff; font-size: 11px;
-    padding: 1px 6px; margin-left: 6px; vertical-align: middle; letter-spacing: 1px;
-  }
+/* unit showcase */
+.unit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:plate;}
+.unit{counter-increment:plate;position:relative;display:flex;flex-direction:column;background:#181c13;border:1px solid #2f3628;border-radius:0;overflow:hidden;text-decoration:none;transition:border-color .15s;}
+.unit:hover{border-color:#a4481a;text-decoration:none;}
+.unit .stage{position:relative;overflow:hidden;height:190px;display:flex;align-items:center;justify-content:center;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 28px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 28px),
+  radial-gradient(ellipse at 50% 62%,#2a2f27 0%,#151812 74%);}
+.unit .stage::before{content:"PLATE " counter(plate,decimal-leading-zero);position:absolute;left:10px;top:9px;z-index:3;font:500 9px/1 var(--mono);letter-spacing:.18em;color:rgba(236,233,216,.62);text-shadow:0 1px 2px rgba(0,0,0,.8);}
+.unit .stage .sflag{position:absolute;left:0;top:0;width:38%;height:56%;object-fit:contain;object-position:left top;z-index:0;opacity:.9;filter:saturate(.9) brightness(.8);}
+.unit .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(100deg,rgba(18,21,16,0) 42%,rgba(18,21,16,.5) 74%,rgba(18,21,16,.94) 100%),
+  linear-gradient(180deg,rgba(18,21,16,0) 55%,rgba(18,21,16,.62) 100%);}
+.unit .stage img:not(.sflag){position:relative;z-index:2;max-width:72%;max-height:120px;width:auto;height:auto;image-rendering:pixelated;filter:drop-shadow(0 12px 12px rgba(0,0,0,.6));}
+.unit .utype{position:absolute;right:12px;bottom:9px;z-index:3;font:500 9.5px/1 var(--mono);letter-spacing:.16em;color:#a7ada1;text-transform:uppercase;}
+.unit .utype i{font-style:normal;color:#b3afa4;margin-right:6px;}
+.unit .ubody{padding:11px 14px 13px;border-top:1px solid #2f3628;}
+.unit b{display:block;font:700 14.5px/1.3 var(--cond);letter-spacing:.07em;color:#f0eee0;}
+.unit small{display:block;font:500 11px/1.55 var(--mono);color:#8b9182;margin-top:2px;letter-spacing:.02em;}
 
-  .section-title {
-    display: flex; align-items: center; gap: 8px;
-    margin: 18px 0 6px; font-size: 14px; font-weight: bold;
-  }
-  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--gray-dark); box-shadow: 0 1px 0 var(--white); }
+/* maps */
+.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.map{display:block;color:inherit;text-decoration:none;}
+.map .frame{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--ink);padding:5px;background:#f4f1e4;box-shadow:4px 4px 0 rgba(27,30,22,.14);}
+.map img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.map:hover{text-decoration:none;}
+.map .mcode{position:absolute;left:5px;top:5px;padding:4px 8px;background:var(--ink);color:#c7c3b8;font:500 10px/1 var(--mono);letter-spacing:.18em;}
+.map .cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 2px 0;}
+.map b{font:700 14.5px/1.3 var(--cond);letter-spacing:.06em;color:var(--ink);text-transform:uppercase;}
+.map small{display:block;margin-top:2px;font:12px/1.6 var(--serif);color:var(--muted);}
+.map .mdir{font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;color:var(--faint);white-space:nowrap;}
 
-  .panel { background: var(--white); padding: 10px 12px; box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white), inset 2px 2px 0 var(--gray-darker), inset -2px -2px 0 var(--gray-light); }
-  .panel p { margin: 0 0 8px; }
-  .panel p:last-child { margin-bottom: 0; }
+/* tables */
+.wt{width:100%;border-collapse:collapse;font-size:14px;}
+.wt th{font:500 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 16px 9px 0;border-bottom:1px solid var(--ink);white-space:nowrap;}
+.wt td{padding:11px 16px 11px 0;border-bottom:1px dashed var(--line);vertical-align:top;font-family:var(--serif);}
+.wt td:last-child,.wt th:last-child{padding-right:0;text-align:right;}
+.wt td.num{font:700 16px/1.5 var(--cond);color:var(--ink);letter-spacing:.04em;text-align:right;}
+.wt td.cat{white-space:nowrap;}
+.wt a{color:var(--ink);font-weight:600;font-family:var(--sans);}
+.wt a:hover{color:var(--accent-deep);}
+.wt .desc{color:var(--muted);font-size:13px;}
+.wt .en{display:block;font:500 9.5px/1.4 var(--mono);letter-spacing:.12em;color:var(--faint);text-transform:uppercase;margin-top:2px;}
 
-  .feature-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px; }
-  .feature-list li { background: var(--gray); padding: 6px 10px; box-shadow: inset -1px -1px 0 #fff, inset 1px 1px 0 var(--gray-dark); }
-  .feature-list strong { display: block; }
-  .feature-list small { display: block; margin-top: 2px; font-size: 12px; color: #202020; line-height: 1.55; }
-  .note { margin: 8px 0 0; color: #303030; font-size: 12px; }
+/* info dl */
+.dl{display:grid;grid-template-columns:220px 1fr;margin:0;}
+.dl dt,.dl dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line-soft);}
+.dl dt{font-size:13px;color:var(--muted);}
+.dl dt em{font-style:normal;display:block;font:500 10px/1.4 var(--mono);letter-spacing:.16em;color:var(--faint);text-transform:uppercase;}
+.dl dd{font:14.5px/1.8 var(--serif);color:var(--ink);}
+.dl dd a{color:var(--accent-deep);}
+code{font:12.5px/1.5 var(--mono);background:#dcd6c2;padding:1px 6px;color:var(--accent-deep);user-select:all;}
 
-  .info-table { width: 100%; border-collapse: collapse; margin-top: 4px; background: var(--white); }
-  .info-table th, .info-table td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #d8d8d8; vertical-align: top; font-weight: normal; }
-  .info-table th { width: 96px; color: #404040; white-space: nowrap; }
-  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: 0; }
+/* release dark panel */
+.release{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;background:var(--dark-2);color:#dfe4da;padding:44px 42px 38px;border:1px solid #343b2c;overflow:hidden;}
+.release::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent);}
+.release .rk{display:inline-block;font:500 10.5px/1 var(--mono);letter-spacing:.18em;color:#bfbbb0;border:1px solid rgba(179,175,164,.6);padding:6px 9px;text-transform:uppercase;}
+.release h3{margin:16px 0 10px;font:700 28px/1.25 var(--cond);color:#f3f0e4;letter-spacing:.06em;}
+.release p{margin:0;color:#a2a897;font:14px/1.9 var(--serif);}
+.release .hero-cta{margin-top:26px;}
+.release .dl-light{margin:0;position:relative;z-index:1;}
+.release .dl-light dt,.release .dl-light dd{border-color:#2d3427;padding:10px 0;}
+.release .dl-light dt{font-size:12.5px;color:#858d7e;}
+.release .dl-light dt em{color:#6c7366;}
+.release .dl-light dd{font-size:13.5px;color:#e4e9de;}
+.release .dl-light code{background:#262b1f;color:#bfbbb0;}
+.dl-note{display:none;margin-top:14px;padding:10px 14px;background:rgba(133,129,119,.14);border-left:2px solid var(--accent-hi);color:#e9ede4;font-size:13px;}
+.dl-note.show{display:block;}
+.tag{display:inline-block;vertical-align:middle;margin-left:10px;padding:2px 8px;font:500 10px/1.6 var(--mono);color:#bfbbb0;background:transparent;border:1px solid rgba(179,175,164,.6);letter-spacing:.12em;text-transform:uppercase;}
+.release-note{margin:14px 0 0;font:500 11.5px/1.7 var(--mono);letter-spacing:.02em;color:var(--muted);}
 
-  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; }
-  .contact-card { background: var(--gray); padding: 7px 10px; box-shadow: inset -1px -1px 0 #fff, inset 1px 1px 0 var(--gray-dark); }
-  .contact-card strong { display: block; margin-bottom: 2px; }
-  .contact-card .num { font-family: Tahoma, Consolas, monospace; font-size: 15px; font-weight: bold; letter-spacing: .5px; user-select: all; }
+/* install / changelog / progress */
+.install{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start;}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step;border-top:2px solid var(--ink);}
+.steps li{counter-increment:step;display:grid;grid-template-columns:46px 1fr;gap:4px 12px;padding:15px 0 16px;border-bottom:1px dashed var(--line);}
+.steps li::before{content:counter(step,decimal-leading-zero);grid-row:1/3;font:700 20px/1.2 var(--cond);color:var(--accent-deep);letter-spacing:.04em;}
+.steps b{display:block;font:700 15.5px/1.45 var(--cond);color:var(--ink);letter-spacing:.06em;}
+.steps p{margin:2px 0 0;font:13.5px/1.85 var(--serif);color:#4e5145;}
+.install-side{border:1px solid var(--ink);background:#eeeadb;padding:18px 20px;box-shadow:3px 3px 0 rgba(27,30,22,.10);}
+.install-side h3{margin:0 0 10px;font:700 15px/1.4 var(--cond);letter-spacing:.08em;color:var(--ink);}
+.install-side dl{margin:0;}
+.install-side dt{padding-top:9px;font:500 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.install-side dt:first-child{padding-top:0;}
+.install-side dd{margin:2px 0 8px;font:13px/1.75 var(--serif);color:var(--ink);}
+.install-note{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);font:11.5px/1.7 var(--mono);color:var(--muted);}
+.log-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+.log-col h3{margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--ink);font:700 15px/1.4 var(--cond);letter-spacing:.08em;color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.log-col h3 span{font:500 9.5px/1.4 var(--mono);letter-spacing:.14em;color:var(--faint);text-transform:uppercase;}
+.logs{margin:0;padding:0;list-style:none;}
+.logs li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:10px 0;border-bottom:1px dotted var(--line);font:13px/1.8 var(--serif);color:#4e5145;}
+.logs .ld{font:600 11px/1.9 var(--mono);letter-spacing:.02em;color:var(--accent-deep);white-space:nowrap;}
+.logs strong{color:var(--ink);font-weight:600;}
+.log-more{margin:12px 0 0;font:11.5px/1.7 var(--mono);color:var(--muted);}
+.log-more a{color:var(--accent-deep);border-bottom:1px dotted var(--accent-deep);}
+.progress-wrap{border-top:2px solid var(--ink);}
+.prog{width:100%;border-collapse:collapse;font-size:13.5px;}
+.prog th{font:500 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap;}
+.prog td{padding:12px 14px 12px 0;border-bottom:1px dashed var(--line);vertical-align:top;font-family:var(--serif);color:var(--ink);}
+.prog td:last-child,.prog th:last-child{padding-right:0;text-align:right;white-space:nowrap;}
+.prog .cat b{display:block;font:600 14px/1.5 var(--sans);color:var(--ink);}
+.prog .cat em{display:block;font:500 9.5px/1.5 var(--mono);letter-spacing:.1em;color:var(--faint);font-style:normal;text-transform:uppercase;margin-top:2px;}
+.prog .st{font:13px/1.75 var(--serif);color:#4e5145;}
+.prog .st small{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
+.pill{display:inline-block;padding:3px 8px;border:1px solid var(--accent);font:500 10px/1.4 var(--mono);letter-spacing:.08em;color:var(--accent-deep);}
+.pill.done{background:var(--ink);border-color:var(--ink);color:#efecdf;}
+.pill.work{border-style:dashed;}
+.progress-note{margin:14px 0 0;font:11.5px/1.75 var(--mono);letter-spacing:.01em;color:var(--muted);}
+/* group */
+.group-lede{max-width:780px;font:16.5px/1.95 var(--serif);color:var(--ink);margin:0 0 8px;}
+.group-sub{font:14.5px/1.9 var(--serif);color:#4e5145;max-width:820px;margin:0 0 14px;}
+.subhead{margin:46px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line);font:700 17px/1.4 var(--cond);color:var(--ink);letter-spacing:.1em;display:flex;align-items:baseline;gap:10px;}
+.subhead::before{content:"§";font:600 14px/1 var(--mono);color:var(--accent-deep);}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.team{border-top:2px solid var(--ink);padding-top:12px;}
+.team em{display:block;font:500 10px/1 var(--mono);letter-spacing:.16em;color:var(--accent-deep);font-style:normal;margin-bottom:7px;text-transform:uppercase;}
+.team b{display:block;font:700 15.5px/1.4 var(--cond);color:var(--ink);letter-spacing:.05em;margin-bottom:4px;}
+.team p{margin:0;font:13px/1.8 var(--serif);color:var(--muted);}
+.qqs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.qq{border:1px solid var(--ink);background:transparent;padding:14px 18px 16px;}
+.qq strong{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.16em;color:var(--muted);text-transform:uppercase;}
+.qq .num{display:block;margin-top:5px;font:700 22px/1.3 var(--cond);letter-spacing:.06em;color:var(--ink);user-select:all;}
+.partners{margin:0;padding:0;list-style:none;counter-reset:p;}
+.partners li{counter-increment:p;display:grid;grid-template-columns:42px 1fr;padding:13px 0;border-bottom:1px dashed var(--line);font:14.5px/1.85 var(--serif);color:var(--ink);}
+.partners li::before{content:counter(p,decimal-leading-zero) ".";font:500 12px/2.4 var(--mono);letter-spacing:.04em;color:var(--accent-deep);}
+.partners small{display:block;color:var(--muted);font-size:13px;line-height:1.8;}
+.license{margin:0;font:13.5px/1.9 var(--serif);color:var(--muted);}
+.license p{margin:0 0 10px;}
 
-  .perm-list { margin: 6px 0 0; padding-left: 20px; }
-  .perm-list li { margin-bottom: 4px; }
+.closing{margin-top:72px;padding-top:18px;border-top:1px solid var(--ink);font:13px/1.9 var(--serif);color:var(--muted);}
 
-  .statusbar { flex: none; display: flex; gap: 4px; padding: 2px 1px 0; font-size: 12px; }
-  .statusbar > div { padding: 1px 6px; box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white); }
-  .statusbar .grow { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.footer{background:var(--dark);color:#7f8677;border-top:1px solid #2f3628;}
+.footer-inner{max-width:1140px;margin:0 auto;padding:26px 32px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font:11.5px/1.9 var(--mono);letter-spacing:.02em;}
+.footer a{color:#b0b6a5;}
+.footer a:hover{color:#fff;}
+.footer .fl a{margin-left:18px;}
 
-  /* Dialog windows */
-  .about-body p { margin: 0 0 8px; }
-  .dialog-body { display: flex; gap: 12px; align-items: flex-start; padding: 4px 2px; }
-  .dialog-body p { margin: 0; white-space: pre-line; }
-  .dialog-actions { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-
-  /* ===== Taskbar ===== */
-  .taskbar {
-    position: fixed; left: 0; right: 0; bottom: 0; height: 30px; z-index: 100;
-    background: var(--gray); display: flex; align-items: center; gap: 4px; padding: 2px 4px;
-    box-shadow: inset 0 1px 0 var(--white), inset 0 2px 0 var(--gray-light);
-  }
-  .start {
-    height: 24px; padding: 0 8px 0 5px; border: 0; cursor: pointer; font-weight: bold;
-    display: flex; align-items: center; gap: 4px; background: var(--gray);
-    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
-      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light);
-  }
-  .start.active, .start:active {
-    box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white);
-    padding: 1px 7px 0 6px;
-  }
-  .start svg { width: 17px; height: 17px; }
-  .start-menu {
-    position: fixed; left: 4px; bottom: 32px; z-index: 110; width: 220px; display: none;
-    background: var(--gray); padding: 3px;
-    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
-      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light),
-      2px 2px 0 rgba(0,0,0,.35);
-  }
-  .start-menu.open { display: flex; }
-  .start-strip { width: 22px; flex: none; background: linear-gradient(180deg, var(--navy), #1084d0); color: #fff; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; font-weight: bold; letter-spacing: 2px; font-size: 12px; padding: 6px 0; }
-  .start-items { flex: 1; display: flex; flex-direction: column; }
-  .start-items button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 6px 8px; cursor: pointer; text-align: left; font-size: 13px; }
-  .start-items button:hover { background: var(--navy); color: #fff; }
-  .start-items button svg { width: 20px; height: 20px; flex: none; }
-  .start-items hr { width: 100%; border: 0; border-top: 1px solid var(--gray-dark); border-bottom: 1px solid var(--white); margin: 3px 0; }
-
-  .tasks { flex: 1; display: flex; gap: 4px; min-width: 0; overflow: hidden; }
-  .task-btn {
-    height: 24px; flex: 0 1 170px; min-width: 0; border: 0; cursor: pointer; background: var(--gray);
-    padding: 0 8px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    box-shadow: inset -1px -1px 0 var(--gray-darker), inset 1px 1px 0 var(--white),
-      inset -2px -2px 0 var(--gray-dark), inset 2px 2px 0 var(--gray-light);
-    font-size: 12px;
-  }
-  .task-btn.active { box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white); font-weight: bold; background: #d4d0c8; }
-  .tray { height: 24px; padding: 0 9px; display: flex; align-items: center; gap: 6px; font-size: 12px; box-shadow: inset 1px 1px 0 var(--gray-dark), inset -1px -1px 0 var(--white); white-space: nowrap; }
-
-  /* ===== Small screens ===== */
-  @media (max-width: 720px) {
-    #icons { position: static; padding: 12px 8px; max-height: none; flex-direction: row; align-items: flex-start; gap: 2px; overflow: visible; }
-    .window { position: fixed !important; left: 2px !important; top: 2px !important; width: calc(100vw - 4px) !important; height: calc(100vh - 34px) !important; }
-    .titlebar { cursor: default; }
-    .hero { padding: 14px 14px 12px; }
-    .hero h1 { font-size: 24px; }
-    .task-btn { flex-basis: 100px; }
-    .info-table th { width: 76px; }
-  }
+@media (max-width:920px){
+  .nav-inner{height:auto;padding:10px 16px;flex-wrap:wrap;gap:8px 12px;}
+  .nav-links{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;}
+  .nav-links a{padding:6px 7px;}
+  .nav-links a.wiki{margin-left:6px;}
+  .hero-inner{padding:56px 20px 48px;}
+  .hero-copy{margin-left:0;text-align:left;}
+  .hero-lead{margin-left:0;}
+  .hero-cta,.hero-meta{justify-content:flex-start;}
+  .figures-inner{padding:0 20px;}
+  .fig{padding:16px 12px 18px;}
+  .fig b{font-size:21px;}
+  .fig em{font-size:9px;letter-spacing:.12em;}
+  .fig span{font-size:10.5px;}
+  .page{padding:0 20px 60px;}
+  .block{padding-top:56px;}
+  .block-head .ben{width:100%;margin-left:0;order:3;}
+  .block-head .ben + .more{margin-left:0;}
+  .intro{grid-template-columns:1fr;gap:30px;}
+  .frows{grid-template-columns:1fr;column-gap:0;}
+  .unit-grid{grid-template-columns:repeat(2,1fr);}
+  .map-grid{grid-template-columns:1fr;}
+  .release{grid-template-columns:1fr;padding:34px 22px 26px;gap:26px;}
+  .install,.log-grid{grid-template-columns:1fr;gap:28px;}
+  .teams{grid-template-columns:repeat(2,1fr);}
+  .dl{grid-template-columns:140px 1fr;}
+}
+@media (max-width:560px){
+  .figures-inner{grid-template-columns:repeat(2,1fr);}
+  .fig:nth-child(odd){border-left:0;padding-left:0;}
+  .unit-grid{grid-template-columns:1fr;}
+  .qqs{grid-template-columns:1fr;}
+  .teams{grid-template-columns:1fr;}
+  .steps li{grid-template-columns:38px 1fr;}
+  .logs li{grid-template-columns:74px 1fr;}
+  .prog thead{display:none;}
+  .prog tr{display:block;border-bottom:1px dashed var(--line);padding:8px 0;}
+  .prog td{display:block;border:none;padding:2px 0;}
+  .prog td:last-child{text-align:left;white-space:normal;padding-top:4px;}
+  .dl{grid-template-columns:1fr;}
+  .dl dt{padding-bottom:2px;border-bottom:0;}
+  .dl dd{padding-top:0;}
+}
 </style>
 </head>
 <body>
 
-<!-- ===== Desktop ===== -->
-<div id="desktop">
-  <div id="icons" aria-label="桌面图标">
-    <button class="icon" type="button" data-open="home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="3" width="28" height="20" fill="#c0c0c0" stroke="#000" stroke-width="1.5"/><rect x="4.5" y="5.5" width="23" height="15" fill="#000080" stroke="#000"/><rect x="6.5" y="7.5" width="19" height="11" fill="#1084d0"/><rect x="11" y="19" width="10" height="2" fill="#808080"/><rect x="8" y="23" width="16" height="4" fill="#c0c0c0" stroke="#000" stroke-width="1.5"/><rect x="12" y="24.5" width="8" height="1.5" fill="#000"/><rect x="6" y="10" width="5" height="1.5" fill="#fff"/><rect x="6" y="13" width="8" height="1.5" fill="#fff"/></svg>
-      <span>发布主页</span>
-    </button>
-    <button class="icon" type="button" data-action="download">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h10l3 3h15v17H2z" fill="#ffcc33" stroke="#000" stroke-width="1.5"/><path d="M2 12h28v16H2z" fill="#ffe27a" stroke="#000" stroke-width="1.5"/><path d="M16 14v7m0 0l-4-4m4 4l4-4" fill="none" stroke="#000080" stroke-width="2.4" stroke-linecap="square"/><rect x="11" y="23" width="10" height="2.5" fill="#000080"/></svg>
-      <span>下载中文版</span>
-    </button>
-    <button class="icon" type="button" data-scroll="sec-join" data-open="home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="5" fill="#ffd8a8" stroke="#000" stroke-width="1.5"/><path d="M2 27c0-6 4-9 9-9s9 3 9 9z" fill="#3a6ea5" stroke="#000" stroke-width="1.5"/><circle cx="23" cy="12" r="4" fill="#ffe0bd" stroke="#000" stroke-width="1.5"/><path d="M17 27c0-4.5 2.8-7 6-7s6 2.5 6 7z" fill="#5b8cc7" stroke="#000" stroke-width="1.5"/></svg>
-      <span>交流与联系</span>
-    </button>
-    <button class="icon" type="button" data-open="about">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="2" width="20" height="28" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="9" y="6" width="14" height="2" fill="#000080"/><rect x="9" y="10" width="14" height="1.5" fill="#808080"/><rect x="9" y="13" width="14" height="1.5" fill="#808080"/><rect x="9" y="16" width="9" height="1.5" fill="#808080"/><circle cx="16" cy="22.5" r="3.5" fill="#000080"/><rect x="15" y="20.5" width="2" height="4.5" fill="#fff"/><rect x="15" y="18.5" width="2" height="1.6" fill="#fff"/></svg>
-      <span>关于翻译组</span>
-    </button>
-    <button class="icon" type="button" data-link="https://github.com/BiancaoAwa/firefightcn">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#2f6fd0" stroke="#000" stroke-width="1.5"/><path d="M3 16h26M16 3c5 4 5 22 0 26M16 3c-5 4-5 22 0 26M6 8.5c6 2 14 2 20 0M6 23.5c6-2 14-2 20 0" fill="none" stroke="#bfe0ff" stroke-width="1.4"/></svg>
-      <span>GitHub 仓库</span>
-    </button>
-    <button class="icon" type="button" data-link="wiki/index.html">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="24" fill="#ffffcc" stroke="#000" stroke-width="1.5"/><rect x="3" y="4" width="26" height="6" fill="#000080" stroke="#000"/><path d="M7 15h18M7 19h18M7 23h11" stroke="#000080" stroke-width="1.6"/><rect x="20" y="12" width="7" height="4" fill="#ff6600" stroke="#000"/></svg>
-      <span>交战 Wiki</span>
-    </button>
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><b>Firefight交战</b><span>中文网站</span></a>
+    <div class="nav-links">
+      <a href="#sec-intro">游戏简介</a>
+      <a href="#sec-features">游戏特色</a>
+      <a href="#sec-units">单位图鉴</a>
+      <a href="#sec-maps">战场地图</a>
+      <a href="#sec-content">内容规模</a>
+      <a href="#sec-release">中文版</a>
+      <a href="#sec-install">安装教程</a>
+      <a href="#sec-changelog">更新日志</a>
+      <a href="#sec-progress">翻译进度</a>
+      <a href="#sec-group">翻译组</a>
+      <a class="wiki" href="wiki/index.html">交战 Wiki →</a>
+    </div>
   </div>
+</nav>
 
-  <!-- ===== Window: Home ===== -->
-  <section class="window" id="win-home" role="dialog" aria-label="交战中文翻译组 发布主页" style="left:130px; top:26px; width:780px; height:calc(100vh - 80px);">
-    <header class="titlebar" data-drag>
-      <span class="tb-title">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1.5" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="2.5" y="3" width="11" height="7" fill="#000080"/><rect x="5" y="12" width="6" height="2.5" fill="#808080"/></svg>
-        交战中文翻译组 — 发布主页
-      </span>
-      <span class="tb-btns">
-        <button class="tb-btn" type="button" data-act="min" aria-label="最小化">_</button>
-        <button class="tb-btn" type="button" data-act="close" aria-label="关闭">×</button>
-      </span>
-    </header>
-    <nav class="menubar" aria-label="菜单">
-      <div class="menu">
-        <button type="button">文件</button>
-        <div class="menu-list">
-          <button type="button" data-action="download">下载中文版…</button>
-          <button type="button" data-link="https://github.com/BiancaoAwa/firefightcn">打开 GitHub 仓库</button>
-          <hr>
-          <button type="button" data-act="close">关闭</button>
-        </div>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="mil-tag">TM FFCTG · World War II Real-Time Tactical Simulation</span>
+      <h1><span class="cn">交战</span><span class="en">Firefight</span></h1>
+      <p class="hero-lead">俯视视角的二战实时战术模拟。坦克有真实的物理与传动，炮弹与破片在 3D 空间中跳弹，每一名步兵都有自己的军衔、弹药、心率与疲劳。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://store.steampowered.com/app/500190/Firefight/" target="_blank" rel="noopener">商店页面</a>
+        <a class="btn btn-ghost" href="#sec-release">下载中文版</a>
+        <a class="btn btn-ghost" href="wiki/index.html">浏览交战 Wiki</a>
       </div>
-      <div class="menu">
-        <button type="button">转到</button>
-        <div class="menu-list">
-          <button type="button" data-scroll="sec-release">当前发布</button>
-          <button type="button" data-scroll="sec-group">翻译组简介</button>
-          <button type="button" data-scroll="sec-teams">下设小组</button>
-          <button type="button" data-scroll="sec-join">交流群</button>
-          <button type="button" data-scroll="sec-partners">合作伙伴</button>
-          <button type="button" data-scroll="sec-license">内容许可</button>
-        </div>
+      <div class="hero-meta">
+        <span>开发者 <b>Sean O'Connor</b></span>
+        <span>版本 <b>13.4.1.0</b></span>
+        <span>发售 <b>2016.07.11</b></span>
+        <span>平台 <b>多端互通</b></span>
       </div>
-      <div class="menu">
-        <button type="button">帮助</button>
-        <div class="menu-list">
-          <button type="button" data-open="about">关于翻译组</button>
-        </div>
-      </div>
-    </nav>
-    <div class="win-body" id="home-body">
-      <div class="hero">
-        <span class="eyebrow">交战中文翻译组 · FFCTG · 发布页</span>
-        <h1>交战 5.0 中文版<span class="badge-new">当前发布</span></h1>
-        <p class="sub">Firefight 5.0 — Simplified Chinese Edition</p>
-        <p class="lead">交战中文翻译组（Firefight Chinese Translation Group，FFCTG）是经游戏官方授权、致力于为中国大陆玩家提供高质量翻译与社区服务的组织。</p>
-        <div class="actions">
-          <button class="btn primary" type="button" data-action="download">下载 5.0 中文版（网盘）</button>
-          <button class="btn" type="button" data-scroll="sec-join">加入交流群</button>
-          <button class="btn" type="button" data-link="https://github.com/BiancaoAwa/firefightcn">GitHub 仓库</button>
-        </div>
-      </div>
+    </div>
+  </div>
+</header>
 
-      <h2 class="section-title" id="sec-release">当前发布</h2>
-      <table class="info-table">
-        <tr><th>版本</th><td>交战 5.0 中文版（基于 Sean O'Connor 的《交战》Firefight 5.0）</td></tr>
-        <tr><th>发布方</th><td>交战中文翻译组（FFCTG）</td></tr>
-        <tr><th>运行平台</th><td>Windows</td></tr>
-        <tr><th>安装包</th><td>压缩包（zip），约 10 MB，解压后运行 <code>Firefight.exe</code></td></tr>
-        <tr><th>下载方式</th><td>外部网盘，点击「下载 5.0 中文版（网盘）」获取</td></tr>
-        <tr><th>汉化内容</th><td>程序界面与提示文本、CHM 帮助文档、游戏数据（武器、坦克、步兵、地名、姓氏、新闻头条等）</td></tr>
+<div class="figures">
+  <div class="figures-inner">
+    <a class="fig" href="wiki/Vehicles.html"><em>Vehicles</em><b>604</b><span>车辆 · 坦克、装甲车等</span></a>
+    <a class="fig" href="wiki/ATGuns.html"><em>ATGuns &amp; Artillery</em><b>112</b><span>反坦克炮与火炮</span></a>
+    <a class="fig" href="wiki/Infantry.html"><em>Infantry</em><b>318</b><span>步兵班与小组</span></a>
+    <a class="fig" href="wiki/Weapons.html"><em>Weapons</em><b>728</b><span>武器与弹药</span></a>
+    <a class="fig" href="wiki/Maps.html"><em>Maps</em><b>36</b><span>战场地图与剧本</span></a>
+  </div>
+</div>
+
+<main class="page">
+
+  <section class="block" id="sec-intro">
+    <div class="block-head"><span class="bno">§ 01</span><h2>游戏简介</h2><span class="ben">Overview</span></div>
+    <div class="intro">
+      <div>
+        <p class="lede">《交战》（Firefight）是 Sean O'Connor 独立开发并发行的一款以第二次世界大战为背景的实时战术模拟游戏，风格接近经典的《近战》（Close Combat）系列，并加入了更聪明的 AI、逐名士兵建模、更流畅的战斗节奏和易上手的指挥界面。</p>
+        <p>游戏以俯视 2D 战术视角呈现连排级战斗：玩家指挥坦克、装甲车、反坦克炮、步兵班与空中支援，在真实地形与视野规则下与敌方交战。从 1939 年的波兰到 1945 年的柏林，各大战役的地图与剧本都可以在 <a href="wiki/Maps.html">交战 Wiki 的地图栏目</a> 中查阅。</p>
+        <p>与同类游戏相比，《交战》把更多算力花在了细节模拟上：坦克有完整的物理与传动模型，每一发子弹、炮弹和破片都在 3D 空间中计算并会在倾斜装甲上跳弹，每个步兵都有自己的军衔、姓名、武器、剩余弹药、心率与疲劳度。</p>
+      </div>
+      <figure class="shot">
+        <div class="frame"><img src="wiki/images/Map-KMPV.jpg" alt="《交战》地图 Kampoong Village 俯视全貌"></div>
+        <figcaption><span>地图 KMPV — Kampoong Village · 丛林与丘陵</span><i>SECTOR 05</i></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="sec-features">
+    <div class="block-head"><span class="bno">§ 02</span><h2>游戏特色</h2><span class="ben">Field Manual</span></div>
+    <div class="frows">
+      <div class="frow"><span class="n">01</span><div><em>Tank Physics &amp; Drivetrain</em><h3>坦克物理与传动</h3><p>坦克由物理引擎驱动，具备档位、转速表与速度表，靠左右制动杆转向，履带车辆的运动观感更接近真实。</p></div></div>
+      <div class="frow"><span class="n">02</span><div><em>3D Ballistics &amp; Ricochet</em><h3>3D 弹道与跳弹</h3><p>每一发子弹、炮弹和破片都在 3D 空间中模拟，命中倾斜表面时会按角度真实跳弹。</p></div></div>
+      <div class="frow"><span class="n">03</span><div><em>Individual Soldiers</em><h3>逐名步兵建模</h3><p>可查看每名步兵的军衔、姓名、武器、剩余弹药、心率与疲劳状态。</p></div></div>
+      <div class="frow"><span class="n">04</span><div><em>Battlefield Medicine</em><h3>战场救护</h3><p>伤员会呼叫医护兵，医护兵会跑过去实施急救。</p></div></div>
+      <div class="frow"><span class="n">05</span><div><em>Squad Resupply</em><h3>班组协同补给</h3><p>机枪手弹药不足时会喊话要弹，携带备用弹药的队友会跑过来送弹。</p></div></div>
+      <div class="frow"><span class="n">06</span><div><em>Off-Map Artillery</em><h3>离屏炮火支援</h3><p>可呼叫场外炮兵支援，但需要先打几发试射，随后整个 8 门炮连才会齐射。</p></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="sec-units">
+    <div class="block-head"><span class="bno">§ 03</span><h2>单位图鉴</h2><span class="ben">Unit Dossier</span><span class="more"><a href="wiki/Vehicles.html">全部 604 种车辆 →</a></span></div>
+    <div class="unit-grid">
+      <a class="unit" href="wiki/American-M4A1-Sherman-late.html">
+        <div class="stage"><img class="sflag" src="wiki/images/Flag-USA-WW2.png" alt=""><span class="utype"><i>US</i>Medium Tank</span><img src="wiki/images/American-M4A1-Sherman-late.png" alt="M4A1 Sherman"></div>
+        <div class="ubody"><div><b>M4A1 'Sherman'</b><small>美国 · 坦克 · 75mm M3</small></div></div>
+      </a>
+      <a class="unit" href="wiki/German-Tiger-Ausf-H1.html">
+        <div class="stage"><img class="sflag" src="wiki/images/Flag-Germany-WW2.png" alt=""><span class="utype"><i>DE</i>Heavy Tank</span><img src="wiki/images/German-Tiger-Ausf-H1.png" alt="Tiger Ausf H1"></div>
+        <div class="ubody"><div><b>Tiger Ausf H1</b><small>德国 · 重型坦克 · 88mm KwK 36</small></div></div>
+      </a>
+      <a class="unit" href="wiki/German-Panther-Ausf-G.html">
+        <div class="stage"><img class="sflag" src="wiki/images/Flag-Germany-WW2.png" alt=""><span class="utype"><i>DE</i>Medium Tank</span><img src="wiki/images/German-Panther-Ausf-G.png" alt="Panther Ausf G"></div>
+        <div class="ubody"><div><b>Panther Ausf G</b><small>德国 · 中型坦克 · 75mm KwK 42</small></div></div>
+      </a>
+      <a class="unit" href="wiki/Russian-T-34-85-Model-1944.html">
+        <div class="stage"><img class="sflag" src="wiki/images/Flag-USSR-WW2.png" alt=""><span class="utype"><i>SU</i>Medium Tank</span><img src="wiki/images/Russian-T-34-85-Model-1944.png" alt="T-34-85 Model 1944"></div>
+        <div class="ubody"><div><b>T-34-85 (1944)</b><small>苏联 · 中型坦克 · 85mm ZiS-S-53</small></div></div>
+      </a>
+      <a class="unit" href="wiki/British-A22-Infantry-Mk-IV-Churchill-Mk-VII.html">
+        <div class="stage"><img class="sflag" src="wiki/images/Flag-UK.png" alt=""><span class="utype"><i>UK</i>Infantry Tank</span><img src="wiki/images/British-A22-Infantry-Mk-IV-Churchill-Mk-VII.png" alt="Churchill Mk VII"></div>
+        <div class="ubody"><div><b>Churchill Mk VII</b><small>英国 · 步兵坦克 · 75mm</small></div></div>
+      </a>
+      <a class="unit" href="wiki/American-M26-Pershing.html">
+        <div class="stage"><img class="sflag" src="wiki/images/Flag-USA-WW2.png" alt=""><span class="utype"><i>US</i>Heavy Tank</span><img src="wiki/images/American-M26-Pershing.png" alt="M26 Pershing"></div>
+        <div class="ubody"><div><b>M26 'Pershing'</b><small>美国 · 重型坦克 · 90mm M3</small></div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" id="sec-maps">
+    <div class="block-head"><span class="bno">§ 04</span><h2>战场地图</h2><span class="ben">Battlefields</span><span class="more"><a href="wiki/Maps.html">全部 36 张地图 →</a></span></div>
+    <div class="map-grid">
+      <a class="map" href="wiki/Map-AMST.html">
+        <div class="frame"><span class="mcode">AMST</span><img src="wiki/images/Map-AMST.jpg" alt="AMST 地图"></div>
+        <div class="cap"><div><b>Amsterdam</b><small>阿姆斯特丹 · 运河与桥梁交错的城区</small></div><span class="mdir">NED</span></div>
+      </a>
+      <a class="map" href="wiki/Map-SRVR.html">
+        <div class="frame"><span class="mcode">SRVR</span><img src="wiki/images/Map-SRVR.jpg" alt="SRVR 地图"></div>
+        <div class="cap"><div><b>Selangor River</b><small>雪兰莪河 · 橡胶园与河流防线</small></div><span class="mdir">MAL</span></div>
+      </a>
+      <a class="map" href="wiki/Map-BRLN.html">
+        <div class="frame"><span class="mcode">BRLN</span><img src="wiki/images/Map-BRLN.jpg" alt="BRLN 地图"></div>
+        <div class="cap"><div><b>Berlin</b><small>柏林 · 帝国最后的巷战</small></div><span class="mdir">GER</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" id="sec-content">
+    <div class="block-head"><span class="bno">§ 05</span><h2>内容规模</h2><span class="ben">Armory Index</span><span class="more"><a href="wiki/index.html">进入交战 Wiki →</a></span></div>
+    <table class="wt">
+      <thead><tr><th>栏目</th><th>内容</th><th>条目数</th></tr></thead>
+      <tbody>
+        <tr><td class="cat"><a href="wiki/Vehicles.html">车辆</a><span class="en">Vehicles</span></td><td class="desc">坦克、装甲车、突击炮、半履带车、步兵战车</td><td class="num">604</td></tr>
+        <tr><td class="cat"><a href="wiki/ATGuns.html">反坦克炮与火炮</a><span class="en">AT Guns &amp; Artillery</span></td><td class="desc">反坦克炮、榴弹炮</td><td class="num">112</td></tr>
+        <tr><td class="cat"><a href="wiki/Infantry.html">步兵</a><span class="en">Infantry</span></td><td class="desc">步兵班、机枪组、迫击炮组、狙击组等</td><td class="num">318</td></tr>
+        <tr><td class="cat"><a href="wiki/Aircraft.html">飞机</a><span class="en">Aircraft</span></td><td class="desc">战斗机、攻击机、轰炸机</td><td class="num">59</td></tr>
+        <tr><td class="cat"><a href="wiki/Weapons.html">武器</a><span class="en">Weapons</span></td><td class="desc">枪械、火炮、弹药、航空炸弹等</td><td class="num">728</td></tr>
+        <tr><td class="cat"><a href="wiki/Maps.html">地图</a><span class="en">Maps</span></td><td class="desc">地图与剧本</td><td class="num">36</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block" id="sec-info">
+    <div class="block-head"><span class="bno">§ 06</span><h2>版本信息</h2><span class="ben">Spec Sheet</span></div>
+    <dl class="dl">
+      <dt>游戏名称<em>Title</em></dt><dd>交战（Firefight）</dd>
+      <dt>类型<em>Genre</em></dt><dd>二战即时战术模拟（World War II real-time tactics / wargame）</dd>
+      <dt>开发 / 发行<em>Developer / Publisher</em></dt><dd>Sean O'Connor</dd>
+      <dt>发行日期<em>Release</em></dt><dd>2016 年 7 月 11 日</dd>
+      <dt>平台<em>Platform</em></dt><dd>多端互通：PC 与移动端，支持跨平台多人联机（Cross-Platform Multiplayer）</dd>
+      <dt>模式<em>Modes</em></dt><dd>单人战役、线上玩家对战（Online PvP）、跨平台多人（Cross-Platform Multiplayer）</dd>
+      <dt>数据版本<em>Data Version</em></dt><dd>13.4.1.0（Wiki 采集自游戏安装目录）</dd>
+      <dt>商店页面<em>Store Page</em></dt><dd><a href="https://store.steampowered.com/app/500190/Firefight/" target="_blank" rel="noopener">store.steampowered.com/app/500190/Firefight/</a></dd>
+      <dt>版权<em>Copyright</em></dt><dd>游戏原版由 Sean O'Connor 制作，版权归原作者所有</dd>
+    </dl>
+  </section>
+
+  <section class="block" id="sec-release">
+    <div class="block-head"><span class="bno">§ 07</span><h2>中文版：当前发布</h2><span class="ben">Chinese Edition</span></div>
+    <div class="release">
+      <div>
+        <span class="rk">FFCTG Release</span>
+        <h3>交战 5.0 中文版<span class="tag">当前发布</span></h3>
+        <p>交战中文翻译组（FFCTG）经游戏官方授权制作并发布《交战》简体中文版。压缩包约 10 MB，解压后运行 <code>Firefight.exe</code> 即可。</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" type="button" id="btn-download">下载 5.0 中文版（网盘）</button>
+          <a class="btn btn-ghost" href="wiki/index.html">查看交战 Wiki</a>
+        </div>
+        <div class="dl-note" id="dl-note">下载地址尚未公布，请留意本页后续更新。</div>
+      </div>
+      <dl class="dl dl-light">
+        <dt>英文名<em>English Title</em></dt><dd>Firefight 5.0 — Simplified Chinese Edition</dd>
+        <dt>发布方<em>Publisher</em></dt><dd>交战中文翻译组（FFCTG）</dd>
+        <dt>运行平台<em>Platform</em></dt><dd>Windows</dd>
+        <dt>安装包<em>Package</em></dt><dd>压缩包（zip），约 10 MB</dd>
+        <dt>下载方式<em>Download</em></dt><dd>外部网盘，点击左侧按钮获取</dd>
+        <dt>汉化内容<em>Localized</em></dt><dd>程序界面与提示文本、CHM 帮助文档、游戏数据（武器、坦克、步兵、地名、姓氏、新闻头条等）</dd>
+      </dl>
+    </div>
+    <p class="release-note">数据表中的部分条目仍在校对补全，后续版本会继续更新。</p>
+  </section>
+
+  <section class="block" id="sec-install">
+    <div class="block-head"><span class="bno">§ 08</span><h2>安装教程</h2><span class="ben">Field Installation</span><span class="more"><a href="#sec-release">下载 5.0 中文版 →</a></span></div>
+    <div class="install">
+      <ol class="steps">
+        <li><b>获取中文版压缩包</b><p>在「§ 07 中文版：当前发布」处获取《交战》5.0 中文版 zip 压缩包（约 10 MB）。下载地址公布后按钮会直接跳转至外部网盘。</p></li>
+        <li><b>解压到独立文件夹</b><p>右键压缩包选择解压到独立目录，不要在压缩包预览窗口中直接运行。请保留解压后的全部文件与目录结构。</p></li>
+        <li><b>运行游戏</b><p>进入解压目录，双击运行 <code>Firefight.exe</code>。首次运行如出现系统安全提示，请确认来源为本页提供的 5.0 中文版后允许运行。</p></li>
+        <li><b>进入主菜单</b><p>进入游戏主菜单后即可选择单人战役、自定义对局或线上对战；中文版已包含程序界面、CHM 帮助文档与游戏数据汉化。</p></li>
+      </ol>
+      <aside class="install-side">
+        <h3>运行需求与说明</h3>
+        <dl>
+          <dt>运行平台 / Platform</dt><dd>Windows</dd>
+          <dt>安装包 / Package</dt><dd>ZIP 压缩包，约 10 MB，免安装</dd>
+          <dt>汉化范围 / Localized</dt><dd>程序界面与提示文本、CHM 帮助文档、游戏数据（武器、坦克、步兵、地名、姓氏、新闻头条等）</dd>
+          <dt>版本 / Version</dt><dd>Firefight 5.0 — Simplified Chinese Edition</dd>
+          <dt>发布方 / Publisher</dt><dd>交战中文翻译组（FFCTG）</dd>
+        </dl>
+        <p class="install-note">当前下载地址尚未公布，公布前请先查阅交战 Wiki 与历史版本栏目。安装或运行中遇到问题，可通过翻译组工作邮箱反馈。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="sec-changelog">
+    <div class="block-head"><span class="bno">§ 09</span><h2>更新日志</h2><span class="ben">Service Record</span><span class="more"><a href="wiki/Versions.html">完整历史版本（24 条）→</a></span></div>
+    <div class="log-grid">
+      <div class="log-col">
+        <h3>中文站与翻译组 <span>FFCTG / Site</span></h3>
+        <ul class="logs">
+          <li><span class="ld">2027-01</span><span><strong>地图维基中文简介</strong>：36 张地图页补齐中文简介与地形要点，地图索引同步改为中文摘要；Wiki 列表表格支持移动端横向滚动。</span></li>
+          <li><span class="ld">2026-12</span><span><strong>3D 受击模型上线</strong>：604 个车辆页新增可旋转的 3D 装甲模型、25–200 mm 绿→蓝紫→红平滑色阶与完整装甲数据表。</span></li>
+          <li><span class="ld">2026-12</span><span><strong>展示并入单位维基</strong>：装备展示馆整合进单位维基，892 项图文素材支持分类、国家与站内搜索；车辆与反坦克炮提供俯视 / 侧视配对预览。</span></li>
+          <li><span class="ld">2026-12</span><span><strong>栏目重修与主题色调整</strong>：单位 / 地图 / 机制 / 历史版本 / 模组文档五大栏目重构，全站主题色统一为 <code>#858177</code>。</span></li>
+          <li><span class="ld">2026-11</span><span><strong>5.0 中文版发布</strong>：程序界面、CHM 帮助文档与游戏数据汉化完成并发布。</span></li>
+        </ul>
+      </div>
+      <div class="log-col">
+        <h3>游戏版本 <span>Firefight 11.7 – 13.4</span></h3>
+        <ul class="logs">
+          <li><span class="ld">2026-12-03</span><span><strong>13.4.1</strong>：修复若干小问题（minor bug fixes）。</span></li>
+          <li><span class="ld">2026-11-30</span><span><strong>13.4.0</strong>：新增狙击班组（Sniper Squads）。</span></li>
+          <li><span class="ld">2026-11-03</span><span><strong>13.3.0</strong>：新增英国 Marmon-Herrington 装甲车、波兰 75mm WZ36 反坦克炮，以及 BA-64、SU-57、T-70、IS-2、ISU-122 等载具；改进飞机扫射。</span></li>
+          <li><span class="ld">2026-10-06</span><span><strong>13.2.0</strong>：新增芬兰部队语音（voice lines for Finnish troops）。</span></li>
+          <li><span class="ld">2026-09-21</span><span><strong>13.1.0</strong>：新增沙盒模式（Sandbox mode）。</span></li>
+          <li><span class="ld">2026-08-05</span><span><strong>13.0.0</strong>：新增空袭（Airstrikes）。</span></li>
+        </ul>
+        <p class="log-more">完整记录覆盖 11.7.0 至 13.4.1，数据基线 13.4.1.0。详见 <a href="wiki/Versions.html">历史版本</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sec-progress">
+    <div class="block-head"><span class="bno">§ 10</span><h2>翻译进度</h2><span class="ben">Translation Status</span><span class="more"><a href="wiki/Units.html">查看单位维基 →</a></span></div>
+    <div class="progress-wrap">
+      <table class="prog">
+        <thead><tr><th>项目</th><th>当前状态</th><th>阶段</th></tr></thead>
+        <tbody>
+          <tr><td class="cat"><b>程序界面与提示文本</b><em>Interface &amp; Prompts</em></td><td class="st">已随 5.0 中文版发布。<small>主菜单、单位信息、提示文本与游戏内界面汉化。</small></td><td><span class="pill done">已发布</span></td></tr>
+          <tr><td class="cat"><b>CHM 帮助文档</b><em>Help Documentation</em></td><td class="st">已随 5.0 中文版发布。<small>游戏内帮助文档已汉化并随包附带。</small></td><td><span class="pill done">已发布</span></td></tr>
+          <tr><td class="cat"><b>游戏数据汉化</b><em>Game Data</em></td><td class="st">已随 5.0 中文版发布，部分条目持续校对补全。<small>武器、坦克、步兵、地名、姓氏、新闻头条等。</small></td><td><span class="pill work">持续校对</span></td></tr>
+          <tr><td class="cat"><b>交战 Wiki 条目</b><em>Wiki Entries</em></td><td class="st">1,821 条：车辆 604、反坦克炮与火炮 112、步兵 318、飞机 59、武器 728。<small>数据基线 13.4.1.0，覆盖 12 个参战国。</small></td><td><span class="pill done">已上线</span></td></tr>
+          <tr><td class="cat"><b>装备图鉴与 3D 模型</b><em>Showcase &amp; 3D</em></td><td class="st">892 项图文素材（856 件单位 + 36 张地图），604 辆车辆附 3D 受击模型。<small>车辆与反坦克炮为俯视 / 侧视成对预览。</small></td><td><span class="pill done">已上线</span></td></tr>
+          <tr><td class="cat"><b>更新公告翻译</b><em>Patch Notes</em></td><td class="st">持续跟进官方更新公告，历史版本已整理 11.7.0 至 13.4.1 共 24 条。<small>同步至 Wiki「历史版本」栏目。</small></td><td><span class="pill work">持续跟进</span></td></tr>
+        </tbody>
       </table>
-      <p class="note">数据表中的部分条目仍在校对补全，后续版本会继续更新。</p>
-
-      <h2 class="section-title" id="sec-group">翻译组简介</h2>
-      <div class="panel">
-        <p>交战中文翻译组（Firefight Chinese Translation Group，简称 FFCTG）是经游戏官方授权、致力于为中国大陆玩家提供高质量翻译与社区服务的组织，并通过下设各专项小组提供相关服务支持。</p>
-        <p><strong>主要职责：</strong>持续跟进并翻译交战官方 Discord 频道发布的更新日志，负责游戏试玩版相关更新内容的翻译与同步，确保中文玩家第一时间了解游戏最新动态。</p>
-        <p><strong>翻译组官方工作邮箱：</strong><code>ffzhtrans@163.com</code>，欢迎联系合作或反馈。</p>
-      </div>
-
-      <h2 class="section-title" id="sec-teams">下设小组</h2>
-      <ul class="feature-list">
-        <li><strong>翻译部门</strong><small>翻译组主体，跟进官方更新日志与试玩版更新内容的翻译。</small></li>
-        <li><strong>管理组</strong><small>负责整体事务协调与内容审核。</small></li>
-        <li><strong>模组组</strong><small>专注于翻译与推广交战官方 Discord 频道子频道发布的模组相关内容，包括模组介绍、使用指南及更新信息。</small></li>
-        <li><strong>社区组</strong><small>负责社群秩序维护、各类问题的处理与反馈，以及与交战相关的文章、背景故事、公告文案等文字工作，兼顾文学性与准确性。</small></li>
-      </ul>
-
-      <h2 class="section-title" id="sec-join">交流群</h2>
-      <p style="margin:0 0 6px;">为方便玩家交流与获取信息，交战中文翻译组建立了独立的 QQ 交流群，欢迎加入：</p>
-      <div class="contact-grid">
-        <div class="contact-card"><strong>QQ 1 群</strong><span class="num">1027753196</span></div>
-        <div class="contact-card"><strong>QQ 2 群</strong><span class="num">1028162056</span></div>
-        <div class="contact-card"><strong>QQ 3 群</strong><span class="num">1028149756</span></div>
-      </div>
-
-      <h2 class="section-title" id="sec-partners">合作伙伴</h2>
-      <div class="panel">
-        <p>翻译组目前与以下组织或群聊保持友好合作关系（排名不分先后）：</p>
-        <ol class="perm-list" style="margin-top:0;">
-          <li>交战中国官方</li>
-          <li>腾讯频道“Firefight 交战”（频道号：<code>firefightplay</code>）</li>
-          <li>交战创作者联盟（Firefight Creator Alliance，简称创联 / FCA）：为交战 QQ 模组制作社区服务，促进创作者交流互鉴，推动模组生态共同发展。</li>
-        </ol>
-      </div>
-
-      <h2 class="section-title" id="sec-contact">联系与信息公开</h2>
-      <div class="panel">
-        <p><strong>工作邮箱：</strong><code>ffzhtrans@163.com</code>（合作、反馈）</p>
-        <p>可申请公开的信息包括翻译组人员组成、翻译组发布渠道等。如需申请交战中文翻译组信息公开，请联系 <code>ffzhtrans@163.com</code>；我们将在收到申请后把相关信息发送至您的邮箱。</p>
-      </div>
-
-      <h2 class="section-title" id="sec-license">内容许可</h2>
-      <div class="panel">
-        <p>除另有说明外，交战中文翻译组（FFCTG）原创并有权单方许可的翻译内容、社区整理内容、文学内容、公告文案及宣传文案，均采用 <strong>CC BY-SA 4.0</strong>（署名—相同方式共享 4.0 协议国际版）许可。转载、修改或商业使用时，请署名“交战中文翻译组（FFCTG）”、附原文及许可链接、注明修改，并以相同方式共享。</p>
-        <p>该许可自 2026 年 11 月 7 日起统一适用于翻译组此前已发布和此后发布的、翻译组有权单方许可的原创内容；第三方内容、游戏官方素材、模组原始文件及用户保留权利的内容，按原始许可或相关协议处理。</p>
-        <p class="note">许可协议全文：<code>creativecommons.org/licenses/by-sa/4.0/</code></p>
-      </div>
-
-      <p class="note" style="margin-top:14px;">《交战》（Firefight）原版由 Sean O'Connor 制作，原版版权归原作者所有。感谢各位玩家的支持与关注，我们将持续为交战社区贡献优质内容。</p>
     </div>
-    <footer class="statusbar">
-      <div class="grow">准备好了</div>
-      <div>交战中文翻译组 · FFCTG</div>
-      <div>中文版 5.0</div>
-    </footer>
+    <p class="progress-note">进度按已上线内容与实际发布状态标注，不设模糊百分比；后续每次发布将同步更新本表、更新日志与历史版本页。</p>
   </section>
 
-  <!-- ===== Window: About ===== -->
-  <section class="window" id="win-about" role="dialog" aria-label="关于翻译组" hidden style="left:300px; top:120px; width:460px;">
-    <header class="titlebar" data-drag>
-      <span class="tb-title">关于交战中文翻译组</span>
-      <span class="tb-btns">
-        <button class="tb-btn" type="button" data-act="close" aria-label="关闭">×</button>
-      </span>
-    </header>
-    <div class="win-body about-body">
-      <p><strong>交战中文翻译组</strong>（Firefight Chinese Translation Group，FFCTG）是经游戏官方授权、致力于为中国大陆玩家提供高质量翻译与社区服务的组织。</p>
-      <p>下设翻译部门及管理组、模组组、社区组三个专项小组；持续跟进并翻译交战官方 Discord 频道发布的更新日志与试玩版更新内容。</p>
-      <p>工作邮箱：<code>ffzhtrans@163.com</code></p>
-      <p>交流群：QQ 1 群 <code>1027753196</code> · 2 群 <code>1028162056</code> · 3 群 <code>1028149756</code></p>
-      <p>本页地址：<code>biancaoaawa.github.io/firefightcn</code></p>
-      <p>项目仓库：<code>github.com/BiancaoAwa/firefightcn</code></p>
-      <div class="dialog-actions"><button class="btn" type="button" data-act="close">确定</button></div>
+  <section class="block" id="sec-group">
+    <div class="block-head"><span class="bno">§ 11</span><h2>交战中文翻译组</h2><span class="ben">Translation Group</span></div>
+    <p class="group-lede">交战中文翻译组（Firefight Chinese Translation Group，简称 FFCTG）是经游戏官方授权、致力于为中国大陆玩家提供高质量翻译与社区服务的组织，并通过下设各专项小组提供相关服务支持。</p>
+    <p class="group-sub"><strong>主要职责：</strong>持续跟进并翻译交战官方 Discord 频道发布的更新日志，负责游戏试玩版相关更新内容的翻译与同步，确保中文玩家第一时间了解游戏最新动态。</p>
+    <p class="group-sub"><strong>翻译组官方工作邮箱：</strong><code>ffzhtrans@163.com</code>，欢迎联系合作或反馈。</p>
+
+    <h3 class="subhead" id="sec-teams">下设小组</h3>
+    <div class="teams">
+      <div class="team"><em>Section 01</em><b>翻译部门</b><p>翻译组主体，跟进官方更新日志与试玩版更新内容的翻译。</p></div>
+      <div class="team"><em>Section 02</em><b>管理组</b><p>负责整体事务协调与内容审核。</p></div>
+      <div class="team"><em>Section 03</em><b>模组组</b><p>专注于翻译与推广交战官方 Discord 频道子频道发布的模组相关内容，包括模组介绍、使用指南及更新信息。</p></div>
+      <div class="team"><em>Section 04</em><b>社区组</b><p>负责社群秩序维护、各类问题的处理与反馈，以及与交战相关的文章、背景故事、公告文案等文字工作，兼顾文学性与准确性。</p></div>
     </div>
+
+    <h3 class="subhead" id="sec-join">交流群</h3>
+    <p class="group-sub">为方便玩家交流与获取信息，交战中文翻译组建立了独立的 QQ 交流群，欢迎加入：</p>
+    <div class="qqs">
+      <div class="qq"><strong>QQ Group 01</strong><span class="num">1027753196</span></div>
+      <div class="qq"><strong>QQ Group 02</strong><span class="num">1028162056</span></div>
+      <div class="qq"><strong>QQ Group 03</strong><span class="num">1028149756</span></div>
+    </div>
+
+    <h3 class="subhead" id="sec-partners">合作伙伴</h3>
+    <p class="group-sub">翻译组目前与以下组织或群聊保持友好合作关系（排名不分先后）：</p>
+    <ol class="partners">
+      <li><span>交战中国官方</span></li>
+      <li><span>腾讯频道“Firefight 交战”<small>频道号：<code>firefightplay</code></small></span></li>
+      <li><span>交战创作者联盟（Firefight Creator Alliance，简称创联 / FCA）<small>为交战 QQ 模组制作社区服务，促进创作者交流互鉴，推动模组生态共同发展。</small></span></li>
+    </ol>
+
+    <h3 class="subhead" id="sec-contact">联系与信息公开</h3>
+    <p class="group-sub"><strong>工作邮箱：</strong><code>ffzhtrans@163.com</code>（合作、反馈）</p>
+    <p class="group-sub">可申请公开的信息包括翻译组人员组成、翻译组发布渠道等。如需申请交战中文翻译组信息公开，请联系 <code>ffzhtrans@163.com</code>；我们将在收到申请后把相关信息发送至您的邮箱。</p>
+
+    <h3 class="subhead" id="sec-license">内容许可</h3>
+    <div class="license">
+      <p>除另有说明外，交战中文翻译组（FFCTG）原创并有权单方许可的翻译内容、社区整理内容、文学内容、公告文案及宣传文案，均采用 <strong>CC BY-SA 4.0</strong>（署名—相同方式共享 4.0 协议国际版）许可。转载、修改或商业使用时，请署名“交战中文翻译组（FFCTG）”、附原文及许可链接、注明修改，并以相同方式共享。</p>
+      <p>该许可自 2026 年 11 月 7 日起统一适用于翻译组此前已发布和此后发布的、翻译组有权单方许可的原创内容；第三方内容、游戏官方素材、模组原始文件及用户保留权利的内容，按原始许可或相关协议处理。</p>
+      <p>许可协议全文：creativecommons.org/licenses/by-sa/4.0/</p>
+    </div>
+
+    <p class="closing">《交战》（Firefight）原版由 Sean O'Connor 制作，原版版权归原作者所有。感谢各位玩家的支持与关注，我们将持续为交战社区贡献优质内容。</p>
   </section>
 
-  <!-- ===== Window: Message box ===== -->
-  <section class="window" id="win-dialog" role="alertdialog" aria-label="提示" hidden style="width:340px; left:50%; top:40%;">
-    <header class="titlebar" data-drag>
-      <span class="tb-title" id="dialog-title">提示</span>
-      <span class="tb-btns"><button class="tb-btn" type="button" data-act="close" aria-label="关闭">×</button></span>
-    </header>
-    <div class="win-body">
-      <div class="dialog-body">
-        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#0000a0" stroke="#000"/><rect x="14.5" y="8" width="3" height="11" fill="#fff"/><rect x="14.5" y="21" width="3" height="3" fill="#fff"/></svg>
-        <p id="dialog-text"></p>
-      </div>
-      <div class="dialog-actions"><button class="btn primary" type="button" data-act="close">确定</button></div>
-    </div>
-  </section>
-</div>
+</main>
 
-<!-- ===== Start menu ===== -->
-<div class="start-menu" id="start-menu" role="menu" aria-label="开始菜单">
-  <div class="start-strip">交战中文</div>
-  <div class="start-items">
-    <button type="button" data-open="home"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="10" fill="#c0c0c0" stroke="#000"/><rect x="2.5" y="3.5" width="11" height="7" fill="#000080"/><rect x="5" y="12.5" width="6" height="2" fill="#808080"/></svg>发布主页</button>
-    <button type="button" data-action="download"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h5l1.5 1.5H15V14H1z" fill="#ffcc33" stroke="#000"/></svg>下载中文版</button>
-    <button type="button" data-open="home" data-scroll="sec-join"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="5" r="2.6" fill="#ffd8a8" stroke="#000"/><path d="M1 14c0-3 2-4.6 4.5-4.6S10 11 10 14z" fill="#3a6ea5" stroke="#000"/><circle cx="11.5" cy="6.2" r="2" fill="#ffe0bd" stroke="#000"/><path d="M8.5 14c0-2.4 1.4-3.6 3-3.6s3 1.2 3 3.6z" fill="#5b8cc7" stroke="#000"/></svg>交流与联系</button>
-    <button type="button" data-open="about"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1" width="10" height="14" fill="#fff" stroke="#000"/><rect x="5" y="4" width="6" height="1.3" fill="#808080"/><rect x="5" y="7" width="6" height="1.3" fill="#808080"/></svg>关于翻译组</button>
-    <hr>
-    <button type="button" data-link="https://github.com/BiancaoAwa/firefightcn"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2f6fd0" stroke="#000"/><path d="M1 8h14M8 1c3 2 3 12 0 14M8 1c-3 2-3 12 0 14" fill="none" stroke="#bfe0ff"/></svg>GitHub 仓库</button>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>© 2025–2026 交战中文翻译组（FFCTG） · 游戏原始数据版权归原作者 Sean O'Connor 所有 · 整理与中文注释内容采用 CC BY-SA 4.0 许可</div>
+    <div class="fl">
+      <a href="wiki/index.html">交战 Wiki</a>
+      <a href="https://store.steampowered.com/app/500190/Firefight/" target="_blank" rel="noopener">商店页面</a>
+      <a href="https://github.com/BiancaoAwa/firefightcn" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="mailto:ffzhtrans@163.com">联系站长</a>
+    </div>
   </div>
-</div>
-
-<!-- ===== Taskbar ===== -->
-<div class="taskbar">
-  <button class="start" id="start-btn" type="button" aria-haspopup="true" aria-expanded="false">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="6" height="5" fill="#f25022"/><rect x="9" y="2" width="6" height="5" fill="#7fba00"/><rect x="1" y="9" width="6" height="5" fill="#00a4ef"/><rect x="9" y="9" width="6" height="5" fill="#ffb900"/></svg>
-    开始
-  </button>
-  <div class="tasks" id="tasks"></div>
-  <div class="tray"><span id="clock">--:--</span></div>
-</div>
+</footer>
 
 <script>
 (function () {
   'use strict';
-
   // External download link (netdisk). Empty until the link is published.
   var DOWNLOAD_URL = '';
-
-  var desktop = document.getElementById('desktop');
-  var tasksEl = document.getElementById('tasks');
-  var startBtn = document.getElementById('start-btn');
-  var startMenu = document.getElementById('start-menu');
-  var dialogWin = document.getElementById('win-dialog');
-  var dialogTitle = document.getElementById('dialog-title');
-  var dialogText = document.getElementById('dialog-text');
-  var zTop = 10;
-
-  var windows = {};
-  var TITLES = { home: '发布主页', about: '关于翻译组', dialog: '提示' };
-
-  document.querySelectorAll('.window').forEach(function (el) {
-    var id = el.id.replace('win-', '');
-    windows[id] = { id: id, el: el, task: null, minimized: false };
-    el.addEventListener('pointerdown', function () { focusWin(id); }, true);
-  });
-
-  function focusWin(id) {
-    var w = windows[id];
-    if (!w || w.el.hidden) return;
-    zTop += 1;
-    w.el.style.zIndex = zTop;
-    Object.keys(windows).forEach(function (k) {
-      windows[k].el.classList.toggle('inactive', k !== id);
-      if (windows[k].task) windows[k].task.classList.toggle('active', k === id && !windows[k].minimized && !windows[k].el.hidden);
-    });
-  }
-
-  function openWin(id) {
-    var w = windows[id];
-    if (!w) return;
-    w.el.hidden = false;
-    w.minimized = false;
-    if (!w.task) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'task-btn';
-      b.textContent = TITLES[id] || id;
-      b.addEventListener('click', function () {
-        if (w.el.hidden || w.minimized) { openWin(id); }
-        else if (w.el.classList.contains('inactive')) { focusWin(id); }
-        else { minimizeWin(id); }
-      });
-      tasksEl.appendChild(b);
-      w.task = b;
-    }
-    focusWin(id);
-  }
-
-  function minimizeWin(id) {
-    var w = windows[id];
-    if (!w) return;
-    w.minimized = true;
-    w.el.hidden = true;
-    if (w.task) w.task.classList.remove('active');
-  }
-
-  function closeWin(id) {
-    var w = windows[id];
-    if (!w) return;
-    w.el.hidden = true;
-    w.minimized = false;
-    if (w.task) { w.task.remove(); w.task = null; }
-  }
-
-  function showDialog(title, text) {
-    dialogTitle.textContent = title;
-    dialogText.textContent = text;
-    dialogWin.style.left = Math.max(8, Math.round((desktop.clientWidth - 340) / 2)) + 'px';
-    dialogWin.style.top = '34%';
-    openWin('dialog');
-    var ok = dialogWin.querySelector('.dialog-actions .btn');
-    if (ok) ok.focus();
-  }
-
-  function download() {
+  var btn = document.getElementById('btn-download');
+  var note = document.getElementById('dl-note');
+  btn.addEventListener('click', function () {
     if (DOWNLOAD_URL) {
       window.open(DOWNLOAD_URL, '_blank', 'noopener');
     } else {
-      showDialog('下载 5.0 中文版', '下载地址尚未公布。\n请留意本页后续更新。');
-    }
-  }
-
-  function openLink(url) {
-    window.open(url, '_blank', 'noopener');
-  }
-
-  function scrollToSec(secId) {
-    var target = document.getElementById(secId);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  // Delegate buttons: icons, menus, start menu, window controls.
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('button');
-    if (!t) return;
-    if (t.dataset.open || t.dataset.action === 'download' || t.dataset.link || t.dataset.scroll) {
-      var sec = t.dataset.scroll;
-      var opened = t.dataset.open;
-      if (opened && opened !== 'dialog') openWin(opened);
-      if (!opened && sec) { openWin('home'); }
-      if (t.dataset.action === 'download') download();
-      if (t.dataset.link) openLink(t.dataset.link);
-      if (sec) { setTimeout(function () { scrollToSec(sec); }, 0); }
-      closeMenus();
-      return;
-    }
-    if (t.dataset.act) {
-      var win = t.closest('.window');
-      if (!win) return;
-      var id = win.id.replace('win-', '');
-      if (t.dataset.act === 'close') closeWin(id);
-      else if (t.dataset.act === 'min') minimizeWin(id);
-      closeMenus();
+      note.classList.add('show');
     }
   });
-
-  // Menu bar dropdowns
-  document.querySelectorAll('.menu > button').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var menu = btn.parentElement;
-      var wasOpen = menu.classList.contains('open');
-      closeMenus();
-      if (!wasOpen) menu.classList.add('open');
-    });
-  });
-  function closeMenus() {
-    document.querySelectorAll('.menu.open').forEach(function (m) { m.classList.remove('open'); });
-  }
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.menu')) closeMenus();
-    if (!e.target.closest('#start-menu') && !e.target.closest('#start-btn')) {
-      startMenu.classList.remove('open');
-      startBtn.classList.remove('active');
-      startBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  // Start menu toggle
-  startBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var open = startMenu.classList.toggle('open');
-    startBtn.classList.toggle('active', open);
-    startBtn.setAttribute('aria-expanded', String(open));
-  });
-
-  // Window dragging
-  document.querySelectorAll('.window [data-drag]').forEach(function (bar) {
-    var win = bar.closest('.window');
-    var startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false;
-    bar.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.tb-btn')) return;
-      if (window.matchMedia('(max-width: 720px)').matches) return;
-      dragging = true;
-      startX = e.clientX; startY = e.clientY;
-      origLeft = win.offsetLeft; origTop = win.offsetTop;
-      bar.setPointerCapture(e.pointerId);
-      e.preventDefault();
-    });
-    bar.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var nx = origLeft + (e.clientX - startX);
-      var ny = origTop + (e.clientY - startY);
-      var maxX = desktop.clientWidth - 120;
-      var maxY = desktop.clientHeight - 24;
-      nx = Math.max(-win.offsetWidth + 120, Math.min(nx, Math.max(0, maxX)));
-      ny = Math.max(0, Math.min(ny, Math.max(0, maxY)));
-      win.style.left = nx + 'px';
-      win.style.top = ny + 'px';
-    });
-    function stop(e) {
-      if (!dragging) return;
-      dragging = false;
-      try { bar.releasePointerCapture(e.pointerId); } catch (err) { /* pointer already released */ }
-    }
-    bar.addEventListener('pointerup', stop);
-    bar.addEventListener('pointercancel', stop);
-  });
-
-  // Clock in the tray
-  function tick() {
-    var d = new Date();
-    var hh = String(d.getHours()).padStart(2, '0');
-    var mm = String(d.getMinutes()).padStart(2, '0');
-    document.getElementById('clock').textContent = hh + ':' + mm;
-  }
-  tick();
-  setInterval(tick, 15000);
-
-  // Initial state: home window open.
-  openWin('home');
 })();
 </script>
 </body>

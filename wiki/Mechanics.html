@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机制维基 — Firefight交战 中文网站</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="images/FirefightIcon.png">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<div class="site-head">
+<a class="logo" href="Home.html"><i class="logo-mark" aria-hidden="true"></i><span class="logo-text">Firefight<em>交战</em><small>中文网站</small></span></a>
+<div class="head-right"><div>数据版本 <b>13.4.1.0</b></div><div>最后更新 <b>2026-12-31</b></div></div>
+</div>
+<div class="layout">
+<aside class="sidebar">
+<div class="box">
+<div class="box-title">导航</div>
+<ul class="nav">
+<li><a href="Home.html">首页</a></li>
+<li><a href="Units.html">单位维基</a></li>
+<li><a href="Maps.html">地图维基</a></li>
+<li><a href="Mechanics.html" class="cur">机制维基</a></li>
+<li><a href="Versions.html">历史版本</a></li>
+<li><a href="Modding.html">模组文档</a></li>
+</ul>
+</div>
+<div class="box">
+<div class="box-title">链接</div>
+<div class="mini"><a href="../index.html">翻译组主页</a><br>
+<a href="https://github.com/BiancaoAwa/firefightcn" target="_blank" rel="noopener">GitHub 仓库</a><br>
+<a href="https://github.com/BiancaoAwa/firefightcn/wiki" target="_blank" rel="noopener">GitHub Wiki</a><br>
+<a href="mailto:ffzhtrans@163.com">写信给站长</a></div>
+</div>
+<div class="mini">收录页面：1868 页</div>
+</aside>
+<main class="main">
+<h1>机制维基</h1>
+<p>机制维基整理《交战》（Firefight）的核心规则与模拟系统，说明战场上各要素如何相互作用。以下内容依据游戏 13.4.1.0 的实际行为与更新记录整理，并标注对应的 Wiki 数据字段或引入版本。</p>
+<div class="note-line">FIELD REFERENCE · 7 SECTIONS · 依据版本 13.4.1.0</div>
+<table class="wiki-table">
+<thead><tr><th>§</th><th>机制</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>01</td><td><a href="#m1">指挥与战斗规模</a></td><td>俯视 2D、连排级指挥、部署区与撤退命令</td></tr>
+<tr><td>02</td><td><a href="#m2">坦克机动与传动</a></td><td>发动机、档位、转速、转向方式</td></tr>
+<tr><td>03</td><td><a href="#m3">装甲、弹道与跳弹</a></td><td>厚度@倾角、3D 弹道、跳弹</td></tr>
+<tr><td>04</td><td><a href="#m4">步兵、班组与战场救护</a></td><td>单兵状态、医护兵、送弹、狙击组</td></tr>
+<tr><td>05</td><td><a href="#m5">火力支援</a></td><td>场外炮兵试射与齐射、空袭</td></tr>
+<tr><td>06</td><td><a href="#m6">地形与战场环境</a></td><td>雪地冰面、可破坏障碍、动物</td></tr>
+<tr><td>07</td><td><a href="#m7">对局模式与联机</a></td><td>多端互通、自定义对局、沙盒模式</td></tr>
+</tbody>
+</table>
+<h2 id="m1">指挥与战斗规模</h2>
+<p>玩家以俯视 2D 战术视角指挥连排级战斗，可向小队下达移动、射击、撤退等命令。12.0.0 起，部队部署在各自的部署区（deployment zones）内；12.1.0 新增「撤退」命令（Fall Back），并规定小队不能移动到其他部署区。步兵班与车组在数据中拆分为可独立行动的班组和乘员，具体编制与人数见各步兵条目。</p>
+<p class="ref">版本：12.0.0 / 12.1.0 · 相关页面：地图维基的剧本编制表</p>
+<h2 id="m2">坦克机动与传动</h2>
+<p>坦克由物理引擎驱动，具备档位、转速表与速度表。车辆条目页的「机动」表记录发动机型号、最大功率（马力）、可靠性、怠速与最高转速、前进/倒车档位以及转向方式；「车体」表记录战斗全重、外形尺寸与战斗室尺寸。转向方式采用受控差速转向等履带车辆模型，通过左右两侧履带差速完成转向。</p>
+<p class="ref">数据字段：机动（发动机 / 最大功率 / 可靠性 / 怠速转速 / 最高转速 / 档位 / 转向方式）、车体</p>
+<h2 id="m3">装甲、弹道与跳弹</h2>
+<p>每一发子弹、炮弹和破片都在 3D 空间中模拟飞行与命中，命中倾斜装甲时按入射角度计算跳弹。装甲数据以「厚度@倾角」表示：0 为垂直，90 为水平；车辆页的「装甲」表按车体、战斗室、炮塔等部位分别列出正面、侧面、后部、顶部与防盾数值。11.8.2 起每种弹药（shot type）可拥有独立的曳光弹贴图；不同弹种对装甲的穿透效果不同。</p>
+<p class="ref">数据字段：装甲（部位 / 厚度@倾角） · 版本：11.8.2（独立曳光弹贴图）</p>
+<h2 id="m4">步兵、班组与战场救护</h2>
+<p>每名步兵都有自己的军衔、姓名、武器、剩余弹药、心率与疲劳状态。伤员会呼叫医护兵，医护兵会跑过去实施急救；机枪手弹药不足时会喊话要弹，携带备用弹药的队友会跑过来送弹。11.8.0 起，机枪副手在机枪手阵亡后会接管机枪；11.7.1 起，小队可以设置自己的语言；13.4.0 新增狙击班组（Sniper Squads）。</p>
+<p class="ref">版本：11.7.1 / 11.8.0 / 13.4.0</p>
+<h2 id="m5">火力支援</h2>
+<p>地图的每个剧本都会在编制表下方列出双方的炮火支援与空中支援配额：炮火支援以高爆弹（HE）与烟雾弹数量表示；空中支援以扫射与轰炸架次表示。场外炮兵需要先打数发试射，随后整个 8 门炮连才会齐射；13.0.0 新增空袭（Airstrikes），13.3.0 改进飞机扫射。</p>
+<p class="ref">数据字段：地图页「炮火支援」「空中支援」 · 版本：13.0.0 / 13.3.0</p>
+<h2 id="m6">地形与战场环境</h2>
+<p>地图包含建筑、河流、桥梁、树林等地形要素，并提供多种地面类型。12.2.0 扩大 2 张西线、5 张东线和 4 张太平洋战场地图，新增雪地与冰面地形、秋季树木与灌木，并加入开局前可处理的障碍；12.1.0 起被压碎的石墙会变成瓦砾；11.8.0 起地图可以放置猪、牛和绵羊。</p>
+<p class="ref">相关：地图维基（每张地图的简介与剧本数量）</p>
+<h2 id="m7">对局模式与联机</h2>
+<p>《交战》为多端互通游戏：PC 与移动端支持跨平台多人联机（Cross-Platform Multiplayer），同时提供单人（Single-player）、在线对抗（Online PvP）与家庭共享（Family Sharing）。11.7.0 起自定义对局可选择正午、黎明、黄昏或夜晚，以及仅限坦克或仅限步兵的战斗；13.1.0 新增沙盒模式（Sandbox mode）。</p>
+<p class="ref">版本：11.7.0 / 13.1.0</p>
+<h2>数据字段对照</h2>
+<table class="wiki-table">
+<thead><tr><th>车辆页栏目</th><th>记录内容</th><th>对应的模拟系统</th></tr></thead>
+<tbody>
+<tr><td>服役时间</td><td>年月与可用数量</td><td>剧本年代与编制限制</td></tr>
+<tr><td>机动</td><td>发动机、功率、可靠性、转速、档位、转向方式</td><td>车辆物理与传动</td></tr>
+<tr><td>车体</td><td>战斗全重、外形与战斗室尺寸、排气口</td><td>车体碰撞与空间</td></tr>
+<tr><td>装甲</td><td>各部位「厚度@倾角」</td><td>3D 弹道、穿透与跳弹</td></tr>
+<tr><td>武器与乘员</td><td>车体乘员岗位、固定武器、弹种与备弹</td><td>射击、换弹与乘员行动</td></tr>
+</tbody>
+</table>
+</main>
+</div>
+<div class="footer">
+<p>© 2025–2026 交战中文翻译组（FFCTG） · 游戏原始数据版权归原作者 Sean O'Connor 所有 · 整理与中文注释内容采用 CC BY-SA 4.0 许可</p>
+<p><a href="../index.html">翻译组主页</a> · <a href="https://github.com/BiancaoAwa/firefightcn" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/BiancaoAwa/firefightcn/wiki" target="_blank" rel="noopener">GitHub Wiki</a> · <a href="mailto:ffzhtrans@163.com">联系站长</a> · <a href="Home.html">回到首页</a></p>
+</div>
+</div>
+<script src="viewer.js" defer></script>
+</body>
+</html>

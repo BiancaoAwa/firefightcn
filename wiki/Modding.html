@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模组文档 — Firefight交战 中文网站</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="images/FirefightIcon.png">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<div class="site-head">
+<a class="logo" href="Home.html"><i class="logo-mark" aria-hidden="true"></i><span class="logo-text">Firefight<em>交战</em><small>中文网站</small></span></a>
+<div class="head-right"><div>数据版本 <b>13.4.1.0</b></div><div>最后更新 <b>2026-12-31</b></div></div>
+</div>
+<div class="layout">
+<aside class="sidebar">
+<div class="box">
+<div class="box-title">导航</div>
+<ul class="nav">
+<li><a href="Home.html">首页</a></li>
+<li><a href="Units.html">单位维基</a></li>
+<li><a href="Maps.html">地图维基</a></li>
+<li><a href="Mechanics.html">机制维基</a></li>
+<li><a href="Versions.html">历史版本</a></li>
+<li><a href="Modding.html" class="cur">模组文档</a></li>
+</ul>
+</div>
+<div class="box">
+<div class="box-title">链接</div>
+<div class="mini"><a href="../index.html">翻译组主页</a><br>
+<a href="https://github.com/BiancaoAwa/firefightcn" target="_blank" rel="noopener">GitHub 仓库</a><br>
+<a href="https://github.com/BiancaoAwa/firefightcn/wiki" target="_blank" rel="noopener">GitHub Wiki</a><br>
+<a href="mailto:ffzhtrans@163.com">写信给站长</a></div>
+</div>
+<div class="mini">收录页面：1868 页</div>
+</aside>
+<main class="main">
+<h1>模组文档</h1>
+<p>《交战》（Firefight）的数据与资源存放在游戏安装目录中，单位和地图均由数据文件驱动。模组（Mod）通常以替换或扩展这些数据文件的方式分发。本页整理与模组开发相关的基础信息，适用于 13.4.1.0 数据基线。</p>
+<div class="stat-band">
+<div><b>4</b><span>Data Folders 数据目录</span></div>
+<div><b>13.4.1.0</b><span>Data Baseline</span></div>
+<div><b>11.9.0</b><span>Mod Checks 校验加强</span></div>
+<div><b>MP4</b><span>In-Game Video 模组视频</span></div>
+</div>
+<h2>游戏目录结构</h2>
+<table class="wiki-table">
+<thead><tr><th>路径</th><th>内容</th><th>模组相关</th></tr></thead>
+<tbody>
+<tr><td><code>Data/</code></td><td>单位、武器、弹药与编制数据</td><td>单位、武器与编制修改</td></tr>
+<tr><td><code>Maps/</code></td><td>地图与剧本数据</td><td>地图地形、剧本编制与支援配额</td></tr>
+<tr><td><code>Images/</code></td><td>单位、地形、界面等图像资源</td><td>贴图与界面素材替换</td></tr>
+<tr><td><code>Sounds/</code></td><td>音效与语音资源</td><td>音效、语音与小队语言</td></tr>
+<tr><td><code>Firefight.exe</code></td><td>游戏主程序（当前数据基线 13.4.1.0）</td><td>版本适配基准</td></tr>
+<tr><td><code>icon*.png / version.txt</code></td><td>游戏图标与版本信息</td><td>确认当前版本</td></tr>
+</tbody>
+</table>
+<h2>模组工作流</h2>
+<ol class="bullets">
+<li>备份 <code>Data/</code>、<code>Maps/</code>、<code>Images/</code>、<code>Sounds/</code> 原始目录。</li>
+<li>复制一份数据作为模组工作目录，在副本上修改单位、武器、地图或资源。</li>
+<li>通过游戏自定义对局加载并测试模组，检查数据边界与兼容性。</li>
+<li>记录改动清单与适用版本（当前基线 13.4.1.0），打包分发。</li>
+</ol>
+<h2>版本兼容记录</h2>
+<table class="wiki-table">
+<thead><tr><th>版本</th><th>变更</th><th>对模组的影响</th></tr></thead>
+<tbody>
+<tr><td>11.7.1</td><td>小队可设置自己的语言</td><td>编制数据可指定小队语言</td></tr>
+<tr><td>11.8.2</td><td>每种弹药可独立配置曳光弹贴图；修复无武器模组崩溃、车辆倒车过快</td><td>弹药与贴图可细分；无武器单位不再崩溃</td></tr>
+<tr><td>11.9.0</td><td>模组可播放 MP4 文件；加强负数与越界检查</td><td>支持视频素材；不合法的数据会被校验拦截</td></tr>
+<tr><td>12.0.0</td><td>部队部署在部署区内</td><td>涉及初始部署的剧本需要调整</td></tr>
+<tr><td>12.1.0</td><td>炮塔有限旋转角度、石墙压碎成瓦砾、小队不能换部署区</td><td>载具与地图参数需按新规则检查</td></tr>
+<tr><td>13.4.x</td><td>新增狙击班组与多项单位</td><td>旧模组可能与新数据字段不兼容</td></tr>
+</tbody>
+</table>
+<h2>站内工具链</h2>
+<table class="wiki-table">
+<thead><tr><th>工具</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>WikiBuilder</code></td><td>解析游戏 <code>Data</code>、<code>Maps</code> 数据，批量生成静态 Wiki 页面</td></tr>
+<tr><td><code>EnhanceLists.py</code></td><td>为列表页的条目行加入游戏缩略图</td></tr>
+<tr><td><code>search-index.js / search.js</code></td><td>站内即时搜索索引与前端检索脚本</td></tr>
+</tbody>
+</table>
+<h2>数据字段说明</h2>
+<p>单位条目的字段结构可参考 <a href="American-M4-105-Sherman.html">M4(105) Sherman</a>：服役时间、机动、车体、装甲、武器与乘员；地图条目的字段结构可参考任意 <a href="Maps.html">地图页</a>：剧本、时间、双方编制、炮火支援与空中支援。字段的完整含义见 <a href="Mechanics.html">机制维基</a> 的「数据字段对照」。</p>
+</main>
+</div>
+<div class="footer">
+<p>© 2025–2026 交战中文翻译组（FFCTG） · 游戏原始数据版权归原作者 Sean O'Connor 所有 · 整理与中文注释内容采用 CC BY-SA 4.0 许可</p>
+<p><a href="../index.html">翻译组主页</a> · <a href="https://github.com/BiancaoAwa/firefightcn" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/BiancaoAwa/firefightcn/wiki" target="_blank" rel="noopener">GitHub Wiki</a> · <a href="mailto:ffzhtrans@163.com">联系站长</a> · <a href="Home.html">回到首页</a></p>
+</div>
+</div>
+<script src="viewer.js" defer></script>
+</body>
+</html>
