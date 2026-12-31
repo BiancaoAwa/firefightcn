@@ -2,6 +2,8 @@
 
 交战中文翻译组（FFCTG）发布页：<https://biancaoaawa.github.io/firefightcn/>
 
+交战 Wiki（千禧年个人主页风格）：<https://biancaoaawa.github.io/firefightcn/wiki/>
+
 单文件静态站点。`index.html` 内联 CSS 与 JavaScript，由 GitHub Pages 从 `main` 分支根目录直接发布，无构建步骤。
 
 ## 修改
@@ -14,6 +16,7 @@
 | 路径 | 说明 |
 |---|---|
 | `index.html` | 主页：Win98–2000 桌面风格，含发布信息、翻译组简介、下设小组、交流群、合作伙伴、联系与信息公开、内容许可 |
+| `wiki/` | 交战 Wiki 静态站点：1865 页、892 张游戏图片，千禧年个人主页风格，由 C 工具 WikiBuilder 从 Steam 版游戏数据批量生成 |
 | `docs/Flow.md` | 仓库结构、发布方式与待完成项 |
 | `CHANGELOG.md` | 更新日志 |
 
